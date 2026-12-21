@@ -59,6 +59,7 @@ Je suppose que `meta viewport` sert a definir la taille du viewport pour ouvrire
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
 > Réponse :
+La navigation se replie a 360px de largeur, pour cela, j'ai créé une copie de la liste de lien et ajouter `d-none d-md-inline-flex` sur la copie déplier pour remplacer celui qui se replie pour les petits écrans
 
 ---
 
@@ -66,27 +67,7 @@ Je suppose que `meta viewport` sert a definir la taille du viewport pour ouvrire
 
 Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
 
-### Échange n° 1
-
-- **Partie / niveau** :  
-- **Essai seul avant le prompt** (durée, résultat) :  
-- **Prompt envoyé** :  
-- **Réponse retenue** (résumé) :  
-- **Réponse rejetée ou modifiée**, avec la raison :  
-- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :  
-- **Apprentissage** (une phrase, avec vos mots) :
-
-### Échange n° 2
-
-- **Partie / niveau** :  
-- **Essai seul avant le prompt** :  
-- **Prompt envoyé** :  
-- **Réponse retenue** :  
-- **Réponse rejetée ou modifiée** :  
-- **Vérification effectuée** :  
-- **Apprentissage** :
-
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+### aucun usage
 
 ---
 

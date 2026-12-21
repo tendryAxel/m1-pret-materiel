@@ -33,7 +33,7 @@ Une ligne par étape, remplie pendant le travail.
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
 | 15:43 | 1 | Remplire les ___, ajouter 3 autres Équipements, valider liste.html sur validator.w3.org, valider liste.html sur https://codeshack.io/html-validator | validator.w3.org est hors service | utiliser codeshack.io pour checker liste.html |
-|  | 2 |  |  |  |
+| 16:08 | 2 | Remplire les types d'inputs dans formulaire.html, ajouter les autre equipement dans options | ❌ | ❌ |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
@@ -48,6 +48,10 @@ Une ligne par étape, remplie pendant le travail.
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
 > Réponse :
+>- `id` représente un element unique dans une page html
+>- `name` peux servire de nom a plusieur input dans un formulaire
+>
+>Je ne sais pas lequel sera utilisé par PHP a cause de mon manque de competance en front-end developement, mais je pense que l'id sera utilisé pour l'identification des inputs pour PHP
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 

@@ -36,7 +36,7 @@ Une ligne par étape, remplie pendant le travail.
 | 16:08 | 2 | Remplire les types d'inputs dans formulaire.html, ajouter les autre equipement dans options | ❌ | ❌ |
 | 17:50 | 3 | <ul><li>Améliorer le navbar, table</li><li>Changer "voir" link en bouton</li><li>Changer le style du formulaire</li><li>Aligner et reduire le pied de page</li></ul> | <ul><li>bootstrap ne prend pas en charge les tailles en pixels pour les pastille</li></ul> | <ul><li>écrire un style personalisé pour pastille</li></ul>  |
 | 18:12 | 4 | Captures d'écran | ❌ | ❌ |
-|  | 5 | Créé une page exemple de detail | ❌ | ❌ |
+| 18:30 | 5 | Créé une page exemple de detail | ❌ | ❌ |
 |  | 6 |  |  |  |
 
 ### Questions posées par le TP

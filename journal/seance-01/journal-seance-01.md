@@ -119,21 +119,22 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ## 7\. Bilan
 
-- **Une notion maintenant claire** :  
-- **Une notion encore floue** :  
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  
-- **Part du travail assistée par l'IA** (estimation en %) :  
+- **Une notion maintenant claire** : l'utilisation de bootstrap 
+- **Une notion encore floue** :  l'ordre d'exécution de JavaScript
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : 
+> const setTheme = theme => document.documentElement.setAttribute('data-bs-theme', theme)
+- **Part du travail assistée par l'IA** (estimation en %) :  0%
 - **Question à poser en début de séance 2** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 | :---- | :---- | :---- | :---- | :---- |
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | ☐ | ✅ |
+| Formulaire HTML | ☐ | ☐ | ☐ | ✅ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ✅ |
+| Grille Bootstrap | ☐ | ☐ | ✅ | ☐ |
+| Tests responsive | ☐ | ☐ | ☐ | ✅ |
 
 ---
 

@@ -140,9 +140,9 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ## 8\. Liste de contrôle avant rendu
 
-- [ ] Pages validées sans erreur  
-- [ ] Numéro ETU renseigné en tête de journal  
-- [ ] Journal placé dans `journal/seance-01/` du dépôt public  
-- [ ] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`  
-- [ ] Sources placées dans `seance-01/`, commits poussés  
+- [x] Pages validées sans erreur  
+- [x] Numéro ETU renseigné en tête de journal  
+- [x] Journal placé dans `journal/seance-01/` du dépôt public  
+- [x] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`  
+- [x] Sources placées dans `seance-01/`, commits poussés  
 - [ ] Tag `seance-01` créé et poussé

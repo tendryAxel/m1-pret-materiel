@@ -44,6 +44,9 @@ Une ligne par étape, remplie pendant le travail.
 **Partie 1 : à quoi sert `meta viewport` ? Pourquoi séparer `thead` et `tbody` ?**
 
 > Réponse :
+Je suppose que `meta viewport` sert a definir la taille du viewport pour ouvrire le fichier
+>
+> thead permet de definir les colonnes d'un table, tant dis que tbody sert a definir les lignes
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 

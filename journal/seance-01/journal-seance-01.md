@@ -32,7 +32,7 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
-|  | 1 |  |  |  |
+| 15:43 | 1 | Remplire les ___, ajouter 3 autres Équipements, valider liste.html sur validator.w3.org, valider liste.html sur https://codeshack.io/html-validator | validator.w3.org est hors service | utiliser codeshack.io pour checker liste.html |
 |  | 2 |  |  |  |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |

@@ -95,16 +95,25 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 ## 6\. Auto-évaluation finale (sans IA, de mémoire)
 
 **1\. Quatre balises sémantiques de structure et leur rôle**
+>- main: pour indiquer le contenu principal de la page
+>- table: princiapl structure pour les table
+>- header: pour indiquer le haut de la page
+>- footer: pour indiquer le pied de page
 
 **2\. Pourquoi associer `label` et champ avec `for` et `id` ?**
+> pour indiquer quel label appartient à quel input
 
 **3\. Effet de `col-md-6` à 500 px, puis à 900 px**
+> cette class n'a pas d'effet à 500 px, mais à 900 px il applique le col-md
 
 **4\. Différence entre `container` et `container-fluid`**
+> je ne sais pas, car je n'ai pas utilisé container-fluid dans mon code
 
 **5\. Priorité entre `style.css` et Bootstrap pour une même propriété**
+> c'est `style.css` qui a la priorité car elle est charger après bootstrap
 
 **6\. Intérêt et coût d'un framework CSS**
+> l'utilisation de Bootstrap a permis de réduire le temps de production d'un style donné. Notamment l'implémentation du thème dark, des dropdowns et des tables sont prises en charge par défaut
 
 ---
 

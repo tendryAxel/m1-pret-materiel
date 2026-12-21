@@ -81,19 +81,14 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ## 5\. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :  
-- **Démarche suivie** :  
+- **Défi choisi** (A, B, C ou D) :  A
+- **Démarche suivie** :
+    - se documenter sur l'activation et la configuration du mode dark sur bootstrap
+    - créer un bouton pout changer le theme
+    - ajouter un eventLister pour changer entre dark et light dans tout l'html actuellement afficher
 - **Résultat** (captures dans `journal/seance-01/captures/`) :  
 - **Limites constatées** :
-
-Pour le défi C (Tailwind), complétez la comparaison :
-
-| Critère | Bootstrap | Tailwind |
-| :---- | :---- | :---- |
-| Nombre de classes sur la page liste |  |  |
-| Lisibilité du HTML |  |  |
-| Rapidité pour obtenir un premier résultat |  |  |
-| Liberté de personnalisation |  |  |
+    - le thème n'est pas persisté en changeant de page
 
 ---
 

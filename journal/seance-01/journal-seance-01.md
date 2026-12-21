@@ -34,7 +34,7 @@ Une ligne par étape, remplie pendant le travail.
 | :---- | :---- | :---- | :---- | :---- |
 | 15:43 | 1 | Remplire les ___, ajouter 3 autres Équipements, valider liste.html sur validator.w3.org, valider liste.html sur https://codeshack.io/html-validator | validator.w3.org est hors service | utiliser codeshack.io pour checker liste.html |
 | 16:08 | 2 | Remplire les types d'inputs dans formulaire.html, ajouter les autre equipement dans options | ❌ | ❌ |
-|  | 3 |  |  |  |
+|  | 3 | Améliorer le navbar, table | - bootstrap ne prend pas en charge les tailles en pixels pour les pastille | - écrire un style personalisé pour pastille  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |

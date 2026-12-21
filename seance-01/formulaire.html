@@ -48,11 +48,17 @@
             <option value="VP-004">Moto</option>
         </select>
 
-        <label for="date_sortie">Date de sortie</label>
-        <input type="datetime-local" id="date_sortie" name="date_sortie" required>
+        <div class="d-flex flex-md-column justify-content-around">
+            <div class="d-flex flex-column w-100">
+                <label for="date_sortie">Date de sortie</label>
+                <input type="datetime-local" id="date_sortie" name="date_sortie" required>
+            </div>
 
-        <label for="date_retour">Retour prévu</label>
-        <input type="date" id="date_retour" name="date_retour" required>
+            <div class="d-flex flex-column w-100">
+                <label for="date_retour">Retour prévu</label>
+                <input type="date" id="date_retour" name="date_retour" required>
+            </div>
+        </div>
 
         <label for="remarques">Remarques</label>
         <textarea id="remarques" name="remarques" rows="3"></textarea>

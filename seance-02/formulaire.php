@@ -63,12 +63,53 @@
       $email = htmlspecialchars($_POST['email']);
       $equipement = htmlspecialchars($_POST['equipement']);
       $date_sortie = htmlspecialchars($_POST['date_sortie']);
+      $date_retour = htmlspecialchars($_POST['date_retour']);
       $remarques = htmlspecialchars($_POST['remarques']);
 
-      $statement = $pdo->prepare('INSERT INTO prets (equipement_id, emprunteur, email, date_sortie, date_retour_prevue, remarques) VALUES (?, ?, ?, ?, ?, ?);');
+      $exceptions = [];
 
-      $statement->execute([$equipement, $name, $email, $date_sortie, $date_sortie, $remarques]);
-      echo "Done $name";
+      if ($name == '') {
+        array_push($exceptions, 'Le nom doit être présent');
+      }
+
+      if (!str_contains($email, '@')) {
+        array_push($exceptions, 'Le nom doit être présent');
+      }
+
+      $statement = $pdo->prepare('SELECT * FROM equipements WHERE id = ?;');
+      $statement->execute([$equipement]);
+      $fetched = $statement->fetch();
+      if ($fetched === null) {
+        array_push($exceptions, sprintf("equipement %s doesnt exist", $equipement));
+      } else {
+        $etat = $fetched["etat"];
+        if ($etat != 'Disponible') {
+          array_push($exceptions, sprintf("equipement %s is %s", $equipement, $etat));
+        }
+      }
+
+      if ($date_sortie == '') {
+        array_push($exceptions, 'La date_sortie doit être présente');
+      }
+
+      if ($date_retour == '') {
+        array_push($exceptions, 'La date_retour doit être présente');
+      }
+
+      $date_sortie_obj = new DateTime($date_sortie);
+      $date_retour_obj = new DateTime($date_retour);
+
+      if ($date_retour_obj <= $date_sortie_obj) {
+        array_push($exceptions, 'La date de retour doit être antérieur a la date de sortie');
+      }
+
+      if (count($exceptions) > 0) {
+        print_r($exceptions);
+      } else {
+        $statement = $pdo->prepare('INSERT INTO prets (equipement_id, emprunteur, email, date_sortie, date_retour_prevue, remarques) VALUES (?, ?, ?, ?, ?, ?);');
+        $statement->execute([$equipement, $name, $email, $date_sortie, $date_retour, $remarques]);
+        echo "Done $name";
+      }
     }
     ?>
 

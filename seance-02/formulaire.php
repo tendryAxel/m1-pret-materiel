@@ -33,6 +33,14 @@
   <main class="my-5">
 
     <h2 class="text-center">Nouveau prêt</h2>
+
+    <?php
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+      $name = htmlspecialchars($_POST['name']);
+      echo "Hi $name";
+    }
+    ?>
+
     <form action="#" method="post" class="d-flex flex-column w-100 m-auto">
 
         <label for="emprunteur">Nom de l'emprunteur</label>

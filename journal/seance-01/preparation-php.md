@@ -39,17 +39,18 @@ SQLite OK : Aina
 
 
 **Test 4, serveur intégré** (fonctionne : oui ou non) :
+> Oui
+```bash
+  php -S localhost:8000
+[Tue Dec 22 12:22:34 2026] PHP 8.5.14 Development Server (http://localhost:8000) started
+[Tue Dec 22 12:22:38 2026] [::1]:42386 Accepted
+```
 
 
 ## Difficultés rencontrées
 
-
-| Message d'erreur exact | Cause trouvée | Solution appliquée |
-|---|---|---|
-| | | |
-
+Aucune
 
 ## Usage de l'IA (si utilisée)
 
-
-Prompt envoyé, réponse retenue, vérification effectuée :
+Aucune

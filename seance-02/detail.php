@@ -90,7 +90,7 @@
             </div>
         </div>
         <div class="row">
-            <div class="col">
+            <div class=<?= ($etat == "Disponible") ? "col" : "d-none" ?>>
                 <a href=<?="formulaire.php?equipement=".$id ?>><button class="btn btn-primary">Emprunter</button></a>
             </div>
         </div>

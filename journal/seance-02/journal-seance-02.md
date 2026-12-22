@@ -32,7 +32,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
 | 16:02 | 1 | <ul><li>Créer le système de connection a sqlite</li><li>Lancer les migrations dans `init.php`</li></ul> | <ul><li>Configuration de base pour un projet php (ATTR_ERRMODE, PDO::ATTR_DEFAULT_FETCH_MODE)</li></ul> | <ul><li>Lire la documentation</li></ul> |
-|  | 2 | <ul><li>Recuperer le contenu de la liste par une requête SQL</li><li>Afficher les pastille</li><li>Gérer si la liste est vide</li></ul> | <ul><li>Comment écrire du php</li></ul> | <ul><li>Voir des exemples en lignes</li></ul> |
+| 16:40 | 2 | <ul><li>Recuperer le contenu de la liste par une requête SQL</li><li>Afficher les pastille</li><li>Gérer si la liste est vide</li></ul> | <ul><li>Comment écrire du php</li></ul> | <ul><li>Voir des exemples en lignes</li></ul> |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
@@ -54,6 +54,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
 > Réponse :
+> - `<?= ... ?>` permet d'excecuter du code sur une ligne, `<?php echo ... ?>` permet de faire du code sur plusieurs lignes
+> - `(int)` est ce qu'on appelle un "cast", pour convertir le string en int
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 

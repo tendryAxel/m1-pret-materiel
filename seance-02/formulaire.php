@@ -108,6 +108,8 @@
       } else {
         $statement = $pdo->prepare('INSERT INTO prets (equipement_id, emprunteur, email, date_sortie, date_retour_prevue, remarques) VALUES (?, ?, ?, ?, ?, ?);');
         $statement->execute([$equipement, $name, $email, $date_sortie, $date_retour, $remarques]);
+        $statement = $pdo->prepare('UPDATE equipements SET etat = \'Prêté\' WHERE id = ?;');
+        $statement->execute([$equipement]);
         echo "Done $name";
 
         unset($name);

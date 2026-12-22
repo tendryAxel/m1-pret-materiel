@@ -36,8 +36,20 @@
 
     <?php
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+      require __DIR__ . '/inc/db.php';
+
+      $pdo = connecter();
+
       $name = htmlspecialchars($_POST['name']);
-      echo "Hi $name";
+      $email = htmlspecialchars($_POST['email']);
+      $equipement = htmlspecialchars($_POST['equipement']);
+      $date_sortie = htmlspecialchars($_POST['date_sortie']);
+      $remarques = htmlspecialchars($_POST['remarques']);
+
+      $statement = $pdo->prepare('INSERT INTO prets (equipement_id, emprunteur, email, date_sortie, date_retour_prevue, remarques) VALUES (?, ?, ?, ?, ?, ?);');
+
+      $statement->execute([$equipement, $name, $email, $date_sortie, $date_sortie, $remarques]);
+      echo "Thanks $name";
     }
     ?>
 

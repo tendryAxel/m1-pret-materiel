@@ -40,7 +40,7 @@
   <main class="m-5">
     <h2>Équipements</h2>
     <table class="table table-hover">
-      <thead>
+      <thead>email
         <tr>
           <th>Référence</th><th>Désignation</th><th>État</th><th>Action</th>
         </tr>

@@ -26,27 +26,8 @@
   ?>
 </head>
 <body>
-  <header class="d-inline-flex w-100 justify-content-around">
-    <h1>Prêt de matériel</h1>
-    <button
-        class="navbar-toggler d-block d-md-none"
-        data-bs-toggle="collapse" data-bs-target="#nav-links">☰</button>
-    
-    <div class="collapse" id="nav-links">
-        <li class="d-flex flex-column h-25 justify-content-around">
-            <a href="index.php">Accueil</a>
-            <a href="liste.php" class="border border-2 border-primary rounded-5">Équipements</a>
-            <a href="formulaire.php">Nouveau prêt</a>
-        </li>
-    </div>
-    <li class="d-none d-md-inline-flex w-75 justify-content-around align-items-center">
-      <a href="index.php">Accueil</a>
-      <a href="liste.php" class="border border-2 border-primary rounded-5">Équipements</a>
-      <a href="formulaire.php">Nouveau prêt</a>
-    </li>
-    <button id="theme" class="btn">☀️</button>
-  </header>
-
+  <?php include "inc/header.php"?>
+  
   <main class="my-5">
 
     <?php
@@ -107,22 +88,5 @@
   </main>
 
   <?php include "inc/footer.php"?>
-
-  <script>
-    const setTheme = theme => document.documentElement.setAttribute('data-bs-theme', theme)
-    let isDark = false
-    const toggleTheme = () => {
-        if (isDark) {
-            isDark = false
-            setTheme("light")
-            return;
-        }
-        isDark = true
-        setTheme("dark")
-    }
-    
-    const theme_button = document.getElementById("theme")    
-    theme_button.addEventListener("click", toggleTheme)
-  </script>
 </body>
 </html>

@@ -31,7 +31,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
-|  | 1 | <ul><li>Créer le système de connection a sqlite</li></ul> | <ul><li>Configuration de base pour un projet php (ATTR_ERRMODE, PDO::ATTR_DEFAULT_FETCH_MODE)</li></ul> | <ul><li>Lire la documentation</li></ul> |
+| 16:02 | 1 | <ul><li>Créer le système de connection a sqlite</li><li>Lancer les migrations dans `init.php`</li></ul> | <ul><li>Configuration de base pour un projet php (ATTR_ERRMODE, PDO::ATTR_DEFAULT_FETCH_MODE)</li></ul> | <ul><li>Lire la documentation</li></ul> |
 |  | 2 |  |  |  |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
@@ -44,6 +44,12 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
 > Réponse :
+> ##### Quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ?
+> A la première exécution, `php init.php` crée la base de données à partir d'un fichier vide. La deuxième fois, elle efface toutes les données stockées et recrée de nouveaux
+> ##### Quel rôle joue `PDO::ERRMODE_EXCEPTION` ?
+> Il s'agit d'un attribut qui décide de la gestion des erreurs lors de l'exécution du serveur
+> ##### Pourquoi le fichier `.sqlite` n'est-il pas versionné ?
+> Car il est mentionné dans .gitignore en tant que `data.*sqlite`
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 

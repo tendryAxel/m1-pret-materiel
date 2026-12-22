@@ -12,6 +12,7 @@
 
     $pdo = connecter();
     $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+    $url = "liste.php"
     ?>
 </head>
 <body>

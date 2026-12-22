@@ -110,14 +110,9 @@
         $statement->execute([$equipement, $name, $email, $date_sortie, $date_retour, $remarques]);
         $statement = $pdo->prepare('UPDATE equipements SET etat = \'Prêté\' WHERE id = ?;');
         $statement->execute([$equipement]);
-        echo "Done $name";
 
-        unset($name);
-        unset($email);
-        unset($equipement);
-        unset($date_sortie);
-        unset($date_retour);
-        unset($remarques);
+        header("Location: liste.php");
+        exit();
       }
     }
     ?>

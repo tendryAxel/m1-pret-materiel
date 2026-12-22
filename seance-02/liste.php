@@ -17,15 +17,15 @@
     
     <div class="collapse" id="nav-links">
         <li class="d-flex flex-column h-25 justify-content-around">
-            <a href="index.html">Accueil</a>
-            <a href="liste.html" class="border border-2 border-primary rounded-5">Équipements</a>
-            <a href="formulaire.html">Nouveau prêt</a>
+            <a href="index.php">Accueil</a>
+            <a href="liste.php" class="border border-2 border-primary rounded-5">Équipements</a>
+            <a href="formulaire.php">Nouveau prêt</a>
         </li>
     </div>
     <li class="d-none d-md-inline-flex w-75 justify-content-around align-items-center">
-      <a href="index.html">Accueil</a>
-      <a href="liste.html" class="border border-2 border-primary rounded-5">Équipements</a>
-      <a href="formulaire.html">Nouveau prêt</a>
+      <a href="index.php">Accueil</a>
+      <a href="liste.php" class="border border-2 border-primary rounded-5">Équipements</a>
+      <a href="formulaire.php">Nouveau prêt</a>
     </li>
     
     <button id="theme" class="btn">☀️</button>

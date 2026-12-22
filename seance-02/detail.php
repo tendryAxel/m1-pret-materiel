@@ -17,15 +17,15 @@
     
     <div class="collapse" id="nav-links">
         <li class="d-flex flex-column h-25 justify-content-around">
-            <a href="index.html">Accueil</a>
-            <a href="liste.html" class="border border-2 border-primary rounded-5">Équipements</a>
-            <a href="formulaire.html">Nouveau prêt</a>
+            <a href="index.php">Accueil</a>
+            <a href="liste.php" class="border border-2 border-primary rounded-5">Équipements</a>
+            <a href="formulaire.php">Nouveau prêt</a>
         </li>
     </div>
     <li class="d-none d-md-inline-flex w-75 justify-content-around align-items-center">
-      <a href="index.html">Accueil</a>
-      <a href="liste.html" class="border border-2 border-primary rounded-5">Équipements</a>
-      <a href="formulaire.html">Nouveau prêt</a>
+      <a href="index.php">Accueil</a>
+      <a href="liste.php" class="border border-2 border-primary rounded-5">Équipements</a>
+      <a href="formulaire.php">Nouveau prêt</a>
     </li>
     <button id="theme" class="btn">☀️</button>
   </header>
@@ -33,7 +33,7 @@
   <main class="my-5">
 
     <h2 class="text-center">Détails</h2>
-    <a href="liste.html"><button>&lt- Retour à la liste</button></a>
+    <a href="liste.php"><button>&lt- Retour à la liste</button></a>
     <div class="container border border-2 m-5 p-4">
         <div class="row">
             <div class="col">
@@ -56,7 +56,7 @@
         </div>
         <div class="row">
             <div class="col">
-                <a href="formulaire.html"><button class="btn btn-primary">Emprunter</button></a>
+                <a href="formulaire.php"><button class="btn btn-primary">Emprunter</button></a>
             </div>
         </div>
     </div>

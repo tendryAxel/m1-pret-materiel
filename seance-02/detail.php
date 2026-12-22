@@ -52,7 +52,7 @@
     <?php
     if ($id === null) {
         printf("id is null");
-        header("Location: liste.php");
+        http_response_code(404);
         exit();
     }
 
@@ -60,13 +60,19 @@
     $statement->execute([$id]);
     $row = $statement->fetch();
 
-    $reference = $row['reference'];
-    $designation = $row['designation'];
-    $etat = $row['etat'];
+    if ($row === false) {
+        printf('Notfound');
+        http_response_code(404);
+        exit();
+    } else {
+        $reference = $row['reference'];
+        $designation = $row['designation'];
+        $etat = $row['etat'];
 
-    $statement = $pdo->prepare('SELECT * FROM prets WHERE equipement_id = ?; ORDER BY date_sortie DESC');
-    $statement->execute([$id]);
-    $prets = $statement->fetchAll();
+        $statement = $pdo->prepare('SELECT * FROM prets WHERE equipement_id = ?; ORDER BY date_sortie DESC');
+        $statement->execute([$id]);
+        $prets = $statement->fetchAll();
+    }
     ?>
     
     <h2 class="text-center">Détails</h2>

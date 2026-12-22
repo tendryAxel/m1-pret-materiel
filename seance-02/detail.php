@@ -63,6 +63,10 @@
     $reference = $row['reference'];
     $designation = $row['designation'];
     $etat = $row['etat'];
+
+    $statement = $pdo->prepare('SELECT * FROM prets WHERE equipement_id = ?; ORDER BY date_sortie DESC');
+    $statement->execute([$id]);
+    $prets = $statement->fetchAll();
     ?>
     
     <h2 class="text-center">Détails</h2>
@@ -87,8 +91,11 @@
     </div>
 
     <ul>
-        <li>Rakoto · 12/11 → 14/11</li>
-        <li>Rasoa  · 03/11 → 05/11</li>
+        <?php foreach ($prets as $pret): ?>
+          <li>
+            <p><?=$pret["emprunteur"] ?> · <?=$pret["date_sortie"] ?> → <?=$pret["date_retour_effective"] ?></p>
+          </li>
+        <?php endforeach; ?>
     </ul>
 
   </main>

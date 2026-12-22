@@ -33,7 +33,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | :---- | :---- | :---- | :---- | :---- |
 | 16:02 | 1 | <ul><li>Créer le système de connection a sqlite</li><li>Lancer les migrations dans `init.php`</li></ul> | <ul><li>Configuration de base pour un projet php (ATTR_ERRMODE, PDO::ATTR_DEFAULT_FETCH_MODE)</li></ul> | <ul><li>Lire la documentation</li></ul> |
 | 16:40 | 2 | <ul><li>Recuperer le contenu de la liste par une requête SQL</li><li>Afficher les pastille</li><li>Gérer si la liste est vide</li></ul> | <ul><li>Comment écrire du php</li></ul> | <ul><li>Voir des exemples en lignes</li></ul> |
-|  | 3 | <ul><li>Gerer un formulaire</li></ul> | <ul><li>Comprendre l'exécution de code après une requête POST par PHP</li><li>La création d'un `prepared statement` en pdo</li></ul> | <ul><li>Lire des exemples en lignes, notament [form](https://www.php.net/manual/en/tutorial.forms.php) et [prepared statement](https://www.php.net/manual/en/pdo.prepare.php)</li></ul> |
+|  | 3 | <ul><li>Gerer un formulaire</li><li>La liste déroulante des équipements lue dans la base et ne propose les équipements disponibles seulement</li></ul> | <ul><li>Comprendre l'exécution de code après une requête POST par PHP</li><li>La création d'un `prepared statement` en pdo</li></ul> | <ul><li>Lire des exemples en lignes, notament [form](https://www.php.net/manual/en/tutorial.forms.php) et [prepared statement](https://www.php.net/manual/en/pdo.prepare.php)</li></ul> |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
@@ -139,7 +139,7 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 | :---- | :---- | :---- | :---- |
 | Après `php init.php` <pre><code>PHP Warning:  PDO::exec(): SQLSTATE[HY000]: General error: 1 near "REFENRENCES": syntax error in /home/axel/IdeaProjects/m1-pret-materiel/seance-02/init.php on line 9</br>PHP Warning:  Array to string conversion in /home/axel/IdeaProjects/m1-pret-materiel/seance-02/init.php on line 12</br>Base créée : Array équipements</code></pre> | <ul><li>Mauvaise syntaxe sql sur `REFENRENCES`</li><li>Conversion de array a string ne marche pas sur php</li></ul> | <ul><li>Renommer `REFENRENCES` en `REFERENCES`</li><li>Seulement fetch le premier resultat de COUNT en remplaçant `fetch()` en `fetchColumn(0)`</li></ul> | <ul><li>Bien relire les requêtes SQL</li><li>❌</li></ul> |
-| <pre><code>[Tue Dec 22 17:59:06 2026] PHP Warning:  PDOStatement::execute(): SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed in /home/axel/IdeaProjects/m1-pret-materiel/seance-02/formulaire.php on line 51</code></pre> | Le post du formulaire utilise directement `$equipement = htmlspecialchars($_POST['equipement']);` mais il doit être un primary key de l'equipement |||
+| <pre><code>[Tue Dec 22 17:59:06 2026] PHP Warning:  PDOStatement::execute(): SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed in /home/axel/IdeaProjects/m1-pret-materiel/seance-02/formulaire.php on line 51</code></pre> | Le post du formulaire utilise directement `$equipement = htmlspecialchars($_POST['equipement']);` mais il doit être un primary key de l'equipement | Utiliser l'id de l'equipement dans options ||
 |||||
 
 ---

@@ -7,6 +7,15 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+
+  <?php
+  require __DIR__ . '/inc/db.php';
+
+  $pdo = connecter();
+
+  $equipements = $pdo->query('SELECT * FROM equipements WHERE etat = \'Disponible\';')->fetchAll();
+  
+  ?>
 </head>
 <body>
   <header class="d-inline-flex w-100 justify-content-around">
@@ -36,10 +45,6 @@
 
     <?php
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-      require __DIR__ . '/inc/db.php';
-
-      $pdo = connecter();
-
       $name = htmlspecialchars($_POST['name']);
       $email = htmlspecialchars($_POST['email']);
       $equipement = htmlspecialchars($_POST['equipement']);
@@ -49,7 +54,7 @@
       $statement = $pdo->prepare('INSERT INTO prets (equipement_id, emprunteur, email, date_sortie, date_retour_prevue, remarques) VALUES (?, ?, ?, ?, ?, ?);');
 
       $statement->execute([$equipement, $name, $email, $date_sortie, $date_sortie, $remarques]);
-      echo "Thanks $name";
+      echo "Done $name";
     }
     ?>
 
@@ -63,10 +68,11 @@
 
         <label for="equipement">Équipement</label>
         <select id="equipement" name="equipement">
-            <option value="VP-001">Vidéoprojecteur</option>
-            <option value="VP-002">Laptop</option>
-            <option value="VP-003">TV</option>
-            <option value="VP-004">Moto</option>
+            <?php foreach ($equipements as $eq): ?>
+              <option value=<?= $eq['id'] ?>>
+                <?= $eq['designation'] ?>
+              </option>
+            <?php endforeach; ?>
         </select>
 
         <div class="d-flex flex-column flex-md-row justify-content-around">

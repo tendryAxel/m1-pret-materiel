@@ -7,6 +7,12 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <?php
+    require __DIR__ . '/inc/db.php';
+
+    $pdo = connecter();
+    $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+    ?>
 </head>
 <body>
   <header class="d-inline-flex w-100 justify-content-around">
@@ -40,22 +46,14 @@
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <td>VP-001<div class="pastille bg-success"></div></td><td>Vidéoprojecteur</td><td>Disponible</td>
-          <td><a href="#"><button class="btn btn-outline-primary btn-sm">Voir</button></a></td>
-        </tr>
-        <tr>
-          <td>VP-002<div class="pastille bg-danger"></div></td><td>Laptop</td><td>Prêté</td>
-          <td><button class="btn btn-outline-primary btn-sm">Voir</button></td>
-        </tr>
-        <tr>
-          <td>VP-003<div class="pastille bg-warning"></div></td><td>TV</td><td>En panne</td>
-          <td><button class="btn btn-outline-primary btn-sm">Voir</button></td>
-        </tr>
-        <tr>
-          <td>VP-004<div class="pastille bg-success"></div></td><td>Moto</td><td>Disponible</td>
-          <td><button class="btn btn-outline-primary btn-sm">Voir</button></td>
-        </tr>
+        <?php foreach ($equipements as $eq): ?>
+          <tr>
+            <td><?= e($eq['reference']) ?></td>
+            <td><?= e($eq['designation']) ?></td>
+            <td><?= e($eq['etat']) ?></td>
+            <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
+          </tr>
+        <?php endforeach; ?>
       </tbody>
     </table>
   </main>

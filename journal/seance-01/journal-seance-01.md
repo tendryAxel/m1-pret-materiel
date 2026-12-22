@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU005826 |
 | **Nom et prénom** | RAKOTONIRINA Tendriniaina Axel |
 | **Date** | 21/12/2026 |
-| **Durée réelle** |  |
+| **Durée réelle** | 4h30min |
 | **Dépôt public** | https://github.com/tendryAxel/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** |  |
+| **Dernier commit** | 6f57a67a237c8f4ad6be7dbe5d6ba2dc49ecd594 |
 
 ---
 

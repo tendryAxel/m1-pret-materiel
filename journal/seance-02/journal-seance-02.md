@@ -35,7 +35,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 16:40 | 2 | <ul><li>Recuperer le contenu de la liste par une requête SQL</li><li>Afficher les pastille</li><li>Gérer si la liste est vide</li></ul> | <ul><li>Comment écrire du php</li></ul> | <ul><li>Voir des exemples en lignes</li></ul> |
 | 19:35 | 3 | <ul><li>Gerer un formulaire</li><li>La liste déroulante des équipements lue dans la base et ne propose les équipements disponibles seulement</li><li>Utiliser query params `equipement` comme valeur par defaut</li><li>Gerer les erreurs du forms dans le serveur</li><li>Garder les valeurs dans le form en cas d'erreurs</li></ul> | <ul><li>Comprendre l'exécution de code après une requête POST par PHP</li><li>La création d'un `prepared statement` en pdo</li></ul> | <ul><li>Lire des exemples en lignes, notament [form](https://www.php.net/manual/en/tutorial.forms.php) et [prepared statement](https://www.php.net/manual/en/pdo.prepare.php)</li></ul> |
 | 21:37 | 4 | <ul><li>Charger detail.php a partir d'un query parameter</li><li>Desactiver le bouton `Emprunter` si non disponible</li></ul> |  |  |
-|  | 5 |  |  |  |
+|  | 5 | Grouper les codes dupliquer dans des fichiers |  |  |
 |  | 6 |  |  |  |
 |  | 7 |  |  |  |
 

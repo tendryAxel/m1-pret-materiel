@@ -69,6 +69,11 @@
         <?php endforeach; ?>
       </tbody>
     </table>
+    <?php
+      if (count($equipements) == 0) {
+        echo '<h2 class="text-center">Aucun équipement</h2>';
+      }
+    ?>
   </main>
 
   <footer class="position-fixed bottom-0 w-100">

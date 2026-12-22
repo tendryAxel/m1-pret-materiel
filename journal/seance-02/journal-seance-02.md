@@ -33,7 +33,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | :---- | :---- | :---- | :---- | :---- |
 | 16:02 | 1 | <ul><li>Créer le système de connection a sqlite</li><li>Lancer les migrations dans `init.php`</li></ul> | <ul><li>Configuration de base pour un projet php (ATTR_ERRMODE, PDO::ATTR_DEFAULT_FETCH_MODE)</li></ul> | <ul><li>Lire la documentation</li></ul> |
 | 16:40 | 2 | <ul><li>Recuperer le contenu de la liste par une requête SQL</li><li>Afficher les pastille</li><li>Gérer si la liste est vide</li></ul> | <ul><li>Comment écrire du php</li></ul> | <ul><li>Voir des exemples en lignes</li></ul> |
-|  | 3 | <ul><li>Gerer un formulaire</li><li>La liste déroulante des équipements lue dans la base et ne propose les équipements disponibles seulement</li></ul> | <ul><li>Comprendre l'exécution de code après une requête POST par PHP</li><li>La création d'un `prepared statement` en pdo</li></ul> | <ul><li>Lire des exemples en lignes, notament [form](https://www.php.net/manual/en/tutorial.forms.php) et [prepared statement](https://www.php.net/manual/en/pdo.prepare.php)</li></ul> |
+|  | 3 | <ul><li>Gerer un formulaire</li><li>La liste déroulante des équipements lue dans la base et ne propose les équipements disponibles seulement</li><li>Utiliser query params `equipement` comme valeur par defaut</li></ul> | <ul><li>Comprendre l'exécution de code après une requête POST par PHP</li><li>La création d'un `prepared statement` en pdo</li></ul> | <ul><li>Lire des exemples en lignes, notament [form](https://www.php.net/manual/en/tutorial.forms.php) et [prepared statement](https://www.php.net/manual/en/pdo.prepare.php)</li></ul> |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
@@ -110,12 +110,23 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt** (durée, résultat) :  
-- **Prompt envoyé** :  
-- **Réponse retenue** (résumé) :  
-- **Réponse rejetée ou modifiée**, avec la raison :  
-- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :  
+- **Partie / niveau** :  Partie 3 / Niveau 2
+- **Essai seul avant le prompt** (durée, résultat) : 
+5 min
+```php
+      $statement = $pdo->prepare('SELECT * FROM equipements WHERE etat = \'Disponible\' AND id = ?;');
+      $equipements = $statement->execute([$query_params['equipement']]);
+```
+le resultat obtenue est un bool après un prepared `statement.execute()`
+- **Prompt envoyé** :  `is it possible in php pdo to fetch the result of a prepared statement`
+- **Réponse retenue** (résumé) :  Il est possible de le recuperer si on fait un `statement.fetch()` après le `statement.execute()`
+```php
+      $statement = $pdo->prepare('SELECT * FROM equipements WHERE etat = \'Disponible\' AND id = ?;');
+      $statement->execute([$query_params['equipement']]);
+      $equipements = $statement->fetchAll();
+```
+- **Réponse rejetée ou modifiée**, avec la raison :  ❌
+- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :  test dans le navigateur
 - **Apprentissage** (une phrase, avec vos mots) :
 
 ### Échange n° 2

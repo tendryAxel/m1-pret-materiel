@@ -13,7 +13,21 @@
 
   $pdo = connecter();
 
-  $equipements = $pdo->query('SELECT * FROM equipements WHERE etat = \'Disponible\';')->fetchAll();
+  $equipements = [];
+
+  if (array_key_exists('QUERY_STRING', $_SERVER)) {
+    $query_string = $_SERVER['QUERY_STRING'];
+    parse_str($query_string, $query_params);
+    if (array_key_exists('equipement', $query_params)) {
+      $statement = $pdo->prepare('SELECT * FROM equipements WHERE etat = \'Disponible\' AND id = ?;');
+      $statement->execute([$query_params['equipement']]);
+      $equipements = $statement->fetchAll();
+    }
+  }
+
+  if (count($equipements) == 0) {
+    $equipements = $pdo->query('SELECT * FROM equipements WHERE etat = \'Disponible\';')->fetchAll();
+  }
   
   ?>
 </head>

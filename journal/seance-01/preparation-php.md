@@ -30,9 +30,12 @@ sqlite3
 ```
 
 **Test 3, `php test.php` :**
+```bash
+  php test.php
 
-
-(coller la sortie)
+PHP 8.5.14 fonctionne
+SQLite OK : Aina
+```
 
 
 **Test 4, serveur intégré** (fonctionne : oui ou non) :

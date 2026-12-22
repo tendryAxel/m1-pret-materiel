@@ -130,7 +130,7 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 | :---- | :---- | :---- | :---- |
-| Après `php init.php` <pre><code>PHP Warning:  PDO::exec(): SQLSTATE[HY000]: General error: 1 near "REFENRENCES": syntax error in /home/axel/IdeaProjects/m1-pret-materiel/seance-02/init.php on line 9</br>PHP Warning:  Array to string conversion in /home/axel/IdeaProjects/m1-pret-materiel/seance-02/init.php on line 12</br>Base créée : Array équipements</code></pre> | <ul><li>Mauvaise syntaxe sql sur `REFENRENCES`</li><li>Conversion de array a string ne marche pas sur php</li></ul> |  |  |
+| Après `php init.php` <pre><code>PHP Warning:  PDO::exec(): SQLSTATE[HY000]: General error: 1 near "REFENRENCES": syntax error in /home/axel/IdeaProjects/m1-pret-materiel/seance-02/init.php on line 9</br>PHP Warning:  Array to string conversion in /home/axel/IdeaProjects/m1-pret-materiel/seance-02/init.php on line 12</br>Base créée : Array équipements</code></pre> | <ul><li>Mauvaise syntaxe sql sur `REFENRENCES`</li><li>Conversion de array a string ne marche pas sur php</li></ul> | <ul><li>Renommer `REFENRENCES` en `REFERENCES`</li><li>Seulement fetch le premier resultat de COUNT en remplaçant `fetch()` en `fetchColumn(0)`</li></ul> | <ul><li>Bien relire les requêtes SQL</li><li>❌</li></ul> |
 
 ---
 

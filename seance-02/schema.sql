@@ -13,7 +13,7 @@ CREATE TABLE equipements (
 
 CREATE TABLE prets (
     id                    INTEGER PRIMARY KEY AUTOINCREMENT,
-    equipement_id         INTEGER NOT NULL REFENRENCES equipements(id),
+    equipement_id         INTEGER NOT NULL REFERENCES equipements(id),
     emprunteur            TEXT NOT NULL,
     email                 TEXT NOT NULL,
     date_sortie           TEXT NOT NULL,

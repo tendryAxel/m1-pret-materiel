@@ -1,6 +1,8 @@
 <?php
+require_once "../src/helpers.php";
+
 function action_accueil() {
-    echo "action_accueil";
+    vue(__DIR__."/../templates/accueil.php", "", "accueil");
 }
 function action_liste() {
     echo "action_liste";

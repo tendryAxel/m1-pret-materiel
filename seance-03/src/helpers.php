@@ -12,6 +12,11 @@ function e(?string $texte): string
 
 function classe_etat() {}
 function url() {}
-function vue(){}
+function vue(string $gabarit, string $donnees, string $titre) {
+    ob_start();
+    require $gabarit;
+    $contenu = ob_get_clean();
+    include "../templates/layout.php";
+}
 function rediriger() {}
 function erreur() {}

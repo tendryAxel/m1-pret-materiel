@@ -102,13 +102,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt (durée, résultat)** :  
-- **Prompt envoyé** :  
-- **Réponse retenue (résumé)** :  
+- **Partie / niveau** :  Partie 3 / Niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : 15 min, usage the layout ne marche pas 
+- **Prompt envoyé** :  `in php, is it possible to use a function to inject a page content into a layout one ?`
+- **Réponse retenue (résumé)** : il faut capturer le buffer avec `ob_start()` et `ob_get_clean()` pour l'utiliser dans le layout
 - **Réponse rejetée ou modifiée, avec la raison** :  
-- **Vérification effectuée (documentation, test, relecture du code)** :  
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Vérification effectuée (documentation, test, relecture du code)** :  test sur navigateur
+- **Apprentissage (une phrase, avec vos mots)** : il faut capturer le buffer avec `ob_start()` et `ob_get_clean()` pour l'utiliser dans le layout
 
 ### Échange n° 2
 

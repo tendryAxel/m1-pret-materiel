@@ -19,13 +19,18 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 | :---- | :---- | :---- | :---- | :---- |
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ✅ |
+| Écrire une expression régulière simple | ☐ | ☐ | ✅ | ☐ |
+| Organiser du code en plusieurs fichiers | ☐ | ☐ | ✅ | ☐ |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ✅ | ☐ | ☐ | ☐ |
+| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ✅ |
 
 Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez repérés à la fin du TP précédent.
+```
+- La répétitions des requêtes sql
+- La complexité de la navigation
+- La gestion du retour des équipements
+```
 
 ---
 

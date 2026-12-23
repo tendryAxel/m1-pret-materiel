@@ -11,7 +11,15 @@
     require __DIR__ . '/inc/db.php';
 
     $pdo = connecter();
-    $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+    $equipements = [];
+
+    if (array_key_exists('q', $_GET)) {
+      $like_condition = '%'.urldecode($_GET['q']).'%';
+      $equipements = $pdo->query("SELECT * FROM equipements WHERE designation LIKE '".$like_condition."' ORDER BY reference")->fetchAll();
+    } else {
+      $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+    }
+
     $url = "liste.php"
     ?>
 </head>
@@ -19,6 +27,11 @@
   <?php include "inc/header.php"?>
 
   <main class="m-5">
+    <form method="GET">
+      <label for="q">Search</label>
+      <input id="q" name="q">
+    </form>
+
     <h2>Équipements</h2>
     <table class="table table-hover">
       <thead>email

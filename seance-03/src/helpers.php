@@ -12,7 +12,9 @@ function e(?string $texte): string
 
 function classe_etat() {}
 function url() {}
-function vue(string $gabarit, string $donnees, string $titre) {
+function vue(string $gabarit, array $donnees, string $titre) {
+    extract($donnees);
+
     ob_start();
     require $gabarit;
     $contenu = ob_get_clean();

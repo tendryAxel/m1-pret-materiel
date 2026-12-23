@@ -15,7 +15,9 @@
 
     if (array_key_exists('q', $_GET)) {
       $like_condition = '%'.urldecode($_GET['q']).'%';
-      $equipements = $pdo->query("SELECT * FROM equipements WHERE designation LIKE '".$like_condition."' ORDER BY reference")->fetchAll();
+      $statement = $pdo->prepare("SELECT * FROM equipements WHERE designation LIKE ? ORDER BY reference");
+      $statement->execute([$like_condition]);
+      $equipements = $statement->fetchAll();
     } else {
       $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
     }
@@ -34,7 +36,7 @@
 
     <h2>Équipements</h2>
     <table class="table table-hover">
-      <thead>email
+      <thead>
         <tr>
           <th>Référence</th><th>Désignation</th><th>État</th><th>Action</th>
         </tr>

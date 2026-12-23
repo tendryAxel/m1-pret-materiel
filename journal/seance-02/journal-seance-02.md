@@ -92,11 +92,26 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) :  
-- **Recherche normale** (valeur saisie et résultat) :  
-- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :  
+- **Requête avec concaténation** (copiez la ligne de code) :
+```php
+      $like_condition = '%'.urldecode($_GET['q']).'%';
+      $equipements = $pdo->query("SELECT * FROM equipements WHERE designation LIKE '".$like_condition."' ORDER BY reference")->fetchAll();
+```
+- **Recherche normale** (valeur saisie et résultat) : 
+`http://localhost:8000/liste.php?q=cam`
+![alt text](captures/simple_request_filter.png)
+- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
+> On obtient toutes les valeurs dans la table en question. Cela est dû au fait que la condition OR ajouter rend un true pour la condition total
+> Cependant, ma requête actuelle est basée sur LIKE, de ce fait ma recherche doit être `' OR '1%'='1` pour fonctionner
 - **Correction appliquée** (copiez la ligne de code) :  
+```php
+      $like_condition = '%'.urldecode($_GET['q']).'%';
+      $statement = $pdo->prepare("SELECT * FROM equipements WHERE designation LIKE ? ORDER BY reference");
+      $statement->execute([$like_condition]);
+      $equipements = $statement->fetchAll();
+```
 - **Résultat après correction** :
+> Le filtre transforme toute requête en string totalement
 
 ### Expérience B : faille XSS
 

@@ -15,8 +15,9 @@ function repartir(string $methode, string $chemin, array $routes): void
             continue;
         }
 
-        array_shift($trouve);
-        $action(...array_map(fn($match) => $match[0], $trouve));
+        $text = $trouve[0];
+        preg_match('/\d+/', $text, $value);
+        $action(...$value);
         return;
     }
 

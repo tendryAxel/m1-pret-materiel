@@ -32,7 +32,7 @@
         </td>
         <td><?= e($eq['designation']) ?></td>
         <td><?= e($eq['etat']) ?></td>
-        <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
+        <td><a class="btn btn-sm btn-outline-primary" href="/equipements/<?= (int) $eq['id'] ?>">Voir</a></td>
       </tr>
     <?php endforeach; ?>
   </tbody>

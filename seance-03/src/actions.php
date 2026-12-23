@@ -22,20 +22,53 @@ function action_liste()
 
     vue(__DIR__ . "/../templates/liste.php", ['equipements' => $equipements], "Liste de matériel");
 }
-function action_detail()
+function action_detail(int $id)
 {
-    echo "action_detail";
+    $pdo = connecter();
+
+    $statement = $pdo->prepare('SELECT * FROM equipements WHERE id = ?;');
+    $statement->execute([$id]);
+    $row = $statement->fetch();
+
+    if ($row === false) {
+        printf('Notfound');
+        http_response_code(404);
+        exit();
+    }
+
+    $reference = $row['reference'];
+    $designation = $row['designation'];
+    $etat = $row['etat'];
+
+    $statement = $pdo->prepare('SELECT * FROM prets WHERE equipement_id = ?; ORDER BY date_sortie DESC');
+    $statement->execute([$id]);
+    $prets = $statement->fetchAll();
+
+    vue(
+        __DIR__ . "/../templates/detail.php",
+        [
+            'prets' => $prets,
+            'reference' => $reference,
+            'designation' => $designation,
+            'etat' => $etat,
+        ],
+        "Details de matériel"
+    );
+
 }
 function action_formulaire()
 {
     _formulaire();
 }
 function _formulaire(
-    ?array $exceptions = [], ?string $name = null, ?string $email = null,
-    ?string $equipement = null, ?string $date_sortie = null, ?string $date_retour = null,
+    ?array $exceptions = [],
+    ?string $name = null,
+    ?string $email = null,
+    ?string $equipement = null,
+    ?string $date_sortie = null,
+    ?string $date_retour = null,
     ?string $remarques = null
-)
-{
+) {
     $pdo = connecter();
 
     $equipements = [];
@@ -59,12 +92,12 @@ function _formulaire(
         [
             "equipements" => $equipements,
             "exceptions" => $exceptions,
-            "remarques"=> $remarques,
+            "remarques" => $remarques,
             "name" => $name,
-            "email"=> $email,
+            "email" => $email,
             "equipement" => $equipement,
-            "date_sortie"=> $date_sortie,
-            "date_retour"=> $date_retour
+            "date_sortie" => $date_sortie,
+            "date_retour" => $date_retour
         ],
         "Prêt de matériel"
     );

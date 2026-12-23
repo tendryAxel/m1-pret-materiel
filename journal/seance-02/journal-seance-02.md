@@ -37,7 +37,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 21:37 | 4 | <ul><li>Charger detail.php a partir d'un query parameter</li><li>Desactiver le bouton `Emprunter` si non disponible</li></ul> |  |  |
 | 06:10 | 5 | Grouper les codes dupliquer dans des fichiers | Le passage des variables dans les includes | Lire [stackoverflow](https://stackoverflow.com/questions/4675932/passing-a-variable-from-one-php-include-file-to-another-global-vs-not) |
 | 07:33 | 6 | <ul><li>Créer une bar de rechecher vulnerable dans liste.html</li><li>Créer une faille XSS lors de la sauvegarde du nom d'une personne</li></ul> |  |  |
-|  | 7 |  |  |  |
+| 07:43 | 7 | Nombre d'equipement par etat |  |  |
 
 ### Questions posées par le TP
 
@@ -177,9 +177,11 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 7\. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :  
-- **Démarche suivie** :  
-- **Résultat** (captures dans `journal/seance-02/captures/`) :  
+- **Défi choisi** (A, B, C ou D) :  D
+- **Démarche suivie** : 
+    - Ajouter un tableau dans index.php
+    - Faire une requête avec `GROUP BY`
+- **Résultat** (captures dans `journal/seance-02/captures/`) : `dashboard.png` 
 - **Limites constatées** :
 
 ---

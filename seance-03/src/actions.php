@@ -31,9 +31,7 @@ function action_detail(int $id)
     $row = $statement->fetch();
 
     if ($row === false) {
-        printf('Notfound');
-        http_response_code(404);
-        exit();
+        erreur(404, "Equipement avec id ". $id ." Notfound");
     }
 
     $reference = $row['reference'];

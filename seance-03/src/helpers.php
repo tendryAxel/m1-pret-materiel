@@ -21,4 +21,15 @@ function vue(string $gabarit, array $donnees, string $titre) {
     include "../templates/layout.php";
 }
 function rediriger() {}
-function erreur() {}
+function erreur(int $code, string $message) {
+    http_response_code($code);
+    vue(
+        __DIR__ . "/../templates/erreur.php",
+        [
+            "message" => $message,
+            "code" => $code,
+        ],
+        "Erreur"
+    );
+    exit();
+}

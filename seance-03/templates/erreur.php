@@ -1,0 +1,1 @@
+<p class="text-danger">Error <?= $message ?> </br> code <?= $code ?></p>

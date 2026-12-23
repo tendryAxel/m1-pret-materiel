@@ -38,7 +38,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
-|  | 1 | <ul><li>Test de <pre><code><?php</br>header('Content-Type: text/plain; charset=UTF-8');</br></br>echo 'Méthode : ' . $_SERVER['REQUEST_METHOD'] . "\n";</br>echo 'URI      : ' . $_SERVER['REQUEST_URI'] . "\n";</br>echo 'Chemin   : ' . parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) . "\n";</br>echo 'Requête  : ' . ($_SERVER['QUERY_STRING'] ?? '') . "\n";</br>?></code></pre> avec le lien `http://localhost:8000/equipements/3?q=cam` qui donne <pre><code>Méthode : GET</br>URI      : /equipements/3?q=cam</br>Chemin   : /equipements/3</br>Requête  : q=cam</code></pre></li></ul> |  |  |
+| 14:04 | 1 | <ul><li>Test de <pre><code><?php</br>header('Content-Type: text/plain; charset=UTF-8');</br></br>echo 'Méthode : ' . $_SERVER['REQUEST_METHOD'] . "\n";</br>echo 'URI      : ' . $_SERVER['REQUEST_URI'] . "\n";</br>echo 'Chemin   : ' . parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) . "\n";</br>echo 'Requête  : ' . ($_SERVER['QUERY_STRING'] ?? '') . "\n";</br>?></code></pre> avec le lien `http://localhost:8000/equipements/3?q=cam` qui donne <pre><code>Méthode : GET</br>URI      : /equipements/3?q=cam</br>Chemin   : /equipements/3</br>Requête  : q=cam</code></pre></li><li>Créer des helpers et db connection functions</li></ul> | Utilisation de php | Lire des documentation et exemples de code php |
 |  | 2 |  |  |  |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
@@ -50,6 +50,10 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 **Partie 1 : quelle différence de comportement entre `/equipements` et `/equipements/` avant et après `rtrim` ? Pourquoi `public/` est-il passé en racine du serveur plutôt que `seance-03/` ?**
 
 > Réponse :
+> #### Avant et après rtrim
+> Après le rtrim, tous les urls sont nettoyés et normalisés
+> #### Pourquoi `public/`
+> Ce dossier permet d'isoler le point d'entrée des autres fichiers du serveur et des données sensibles du projet. Il est activé par l'utilisation de ```php -S localhost:8000 -t public```
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 

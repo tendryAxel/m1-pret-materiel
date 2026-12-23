@@ -14,8 +14,11 @@
     </div>
     <div class="row">
         <div class=<?= ($etat == "Disponible") ? "col" : "d-none" ?>>
-            <a href=<?= "formulaire.php?equipement=" . $id ?>><button class="btn btn-primary">Emprunter</button></a>
+            <a href=<?= "/prets/nouveau?equipement=" . $id ?>><button class="btn btn-primary">Emprunter</button></a>
         </div>
+        <form class=<?= ($etat == "Prêté") ? "col" : "d-none" ?> action=<?= "/prets/".$id."/retour" ?> method="post">
+            <button type="submit" class="btn btn-success">Rendre</button>
+        </form>
     </div>
 </div>
 

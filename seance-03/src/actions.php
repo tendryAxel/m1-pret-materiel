@@ -51,6 +51,7 @@ function action_detail(int $id)
             'reference' => $reference,
             'designation' => $designation,
             'etat' => $etat,
+            'id' => $id,
         ],
         "Details de matériel"
     );
@@ -170,7 +171,15 @@ function action_enregistrer()
         exit();
     }
 }
-function action_retour()
+function action_retour(int $id)
 {
-    echo "action_retour";
+    $pdo = connecter();
+
+    $statement = $pdo->prepare('UPDATE equipements SET etat = \'Disponible\' WHERE id = ?;');
+    $statement->execute([$id]);
+    $statement = $pdo->prepare('UPDATE prets SET date_retour_effective = date(\'now\') WHERE equipement_id = ?;');
+    $statement->execute([$id]);
+    
+    header("Location: /equipements");
+    exit();
 }

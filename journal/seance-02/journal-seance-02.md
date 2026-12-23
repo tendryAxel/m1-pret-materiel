@@ -36,7 +36,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 19:35 | 3 | <ul><li>Gerer un formulaire</li><li>La liste déroulante des équipements lue dans la base et ne propose les équipements disponibles seulement</li><li>Utiliser query params `equipement` comme valeur par defaut</li><li>Gerer les erreurs du forms dans le serveur</li><li>Garder les valeurs dans le form en cas d'erreurs</li></ul> | <ul><li>Comprendre l'exécution de code après une requête POST par PHP</li><li>La création d'un `prepared statement` en pdo</li></ul> | <ul><li>Lire des exemples en lignes, notament [form](https://www.php.net/manual/en/tutorial.forms.php) et [prepared statement](https://www.php.net/manual/en/pdo.prepare.php)</li></ul> |
 | 21:37 | 4 | <ul><li>Charger detail.php a partir d'un query parameter</li><li>Desactiver le bouton `Emprunter` si non disponible</li></ul> |  |  |
 | 06:10 | 5 | Grouper les codes dupliquer dans des fichiers | Le passage des variables dans les includes | Lire [stackoverflow](https://stackoverflow.com/questions/4675932/passing-a-variable-from-one-php-include-file-to-another-global-vs-not) |
-|  | 6 | <ul><li>Créer une bar de rechecher vulnerable dans liste.html</li><li>Créer une faille XSS lors de la sauvegarde du nom d'une personne</li></ul> |  |  |
+| 07:33 | 6 | <ul><li>Créer une bar de rechecher vulnerable dans liste.html</li><li>Créer une faille XSS lors de la sauvegarde du nom d'une personne</li></ul> |  |  |
 |  | 7 |  |  |  |
 
 ### Questions posées par le TP
@@ -72,6 +72,9 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
 > Réponse :
+> Une requête préparée protège contre les injections SQL par l'utilisateur
+> L'échappement HTML protège contre l'interprétation les données utilisateur comme du code HTML ou JavaScript
+> Elles ne sont dont pas interchangeables
 
 ---
 

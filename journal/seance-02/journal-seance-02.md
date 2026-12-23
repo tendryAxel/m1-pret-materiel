@@ -35,7 +35,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 16:40 | 2 | <ul><li>Recuperer le contenu de la liste par une requête SQL</li><li>Afficher les pastille</li><li>Gérer si la liste est vide</li></ul> | <ul><li>Comment écrire du php</li></ul> | <ul><li>Voir des exemples en lignes</li></ul> |
 | 19:35 | 3 | <ul><li>Gerer un formulaire</li><li>La liste déroulante des équipements lue dans la base et ne propose les équipements disponibles seulement</li><li>Utiliser query params `equipement` comme valeur par defaut</li><li>Gerer les erreurs du forms dans le serveur</li><li>Garder les valeurs dans le form en cas d'erreurs</li></ul> | <ul><li>Comprendre l'exécution de code après une requête POST par PHP</li><li>La création d'un `prepared statement` en pdo</li></ul> | <ul><li>Lire des exemples en lignes, notament [form](https://www.php.net/manual/en/tutorial.forms.php) et [prepared statement](https://www.php.net/manual/en/pdo.prepare.php)</li></ul> |
 | 21:37 | 4 | <ul><li>Charger detail.php a partir d'un query parameter</li><li>Desactiver le bouton `Emprunter` si non disponible</li></ul> |  |  |
-|  | 5 | Grouper les codes dupliquer dans des fichiers |  |  |
+| 06:10 | 5 | Grouper les codes dupliquer dans des fichiers | Le passage des variables dans les includes | Lire [stackoverflow](https://stackoverflow.com/questions/4675932/passing-a-variable-from-one-php-include-file-to-another-global-vs-not) |
 |  | 6 |  |  |  |
 |  | 7 |  |  |  |
 
@@ -65,7 +65,9 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
 > Réponse :
-> 45 lignes par fichiers 
+> - 45 lignes par fichiers 
+> - `include` lance un code et remplace les erreurs par des warning, `require` les remplace par des fatal error
+> - il est fragile de passer les variables entre chaque code parents et leurs include
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 

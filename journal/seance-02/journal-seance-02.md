@@ -8,7 +8,7 @@
 | **Durée réelle** | 7h |
 | **Dépôt public** | https://github.com/tendryAxel/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** |  |
+| **Dernier commit** | 62cf8d36334da30ec5ab33eaaa9e9dffac350521 |
 | **Système et version de PHP** | Linux, PHP 8.5.14 |
 
 ---

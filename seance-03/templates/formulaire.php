@@ -33,4 +33,5 @@
   <textarea id="remarques" name="remarques" rows="3" value=<?= $remarques ?? "" ?>></textarea>
 
   <button type="submit" class="btn btn-primary">Enregistrer le prêt</button>
+  <p class=<?= count($exceptions) === 0 ? "d-none" : "text-danger" ?>>Exception: <?= print_r($exceptions) ?></p>
 </form>

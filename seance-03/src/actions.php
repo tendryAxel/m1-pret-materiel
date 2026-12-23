@@ -28,6 +28,14 @@ function action_detail()
 }
 function action_formulaire()
 {
+    _formulaire();
+}
+function _formulaire(
+    ?array $exceptions = [], ?string $name = null, ?string $email = null,
+    ?string $equipement = null, ?string $date_sortie = null, ?string $date_retour = null,
+    ?string $remarques = null
+)
+{
     $pdo = connecter();
 
     $equipements = [];
@@ -49,7 +57,14 @@ function action_formulaire()
     vue(
         __DIR__ . "/../templates/formulaire.php",
         [
-            "equipements" => $equipements
+            "equipements" => $equipements,
+            "exceptions" => $exceptions,
+            "remarques"=> $remarques,
+            "name" => $name,
+            "email"=> $email,
+            "equipement" => $equipement,
+            "date_sortie"=> $date_sortie,
+            "date_retour"=> $date_retour
         ],
         "Prêt de matériel"
     );
@@ -103,14 +118,22 @@ function action_enregistrer()
     }
 
     if (count($exceptions) > 0) {
-        print_r($exceptions);
+        _formulaire(
+            exceptions: $exceptions,
+            name: $name,
+            email: $email,
+            equipement: $equipement,
+            date_sortie: $date_sortie,
+            date_retour: $date_retour,
+            remarques: $remarques
+        );
     } else {
         $statement = $pdo->prepare('INSERT INTO prets (equipement_id, emprunteur, email, date_sortie, date_retour_prevue, remarques) VALUES (?, ?, ?, ?, ?, ?);');
         $statement->execute([$equipement, $name, $email, $date_sortie, $date_retour, $remarques]);
         $statement = $pdo->prepare('UPDATE equipements SET etat = \'Prêté\' WHERE id = ?;');
         $statement->execute([$equipement]);
 
-        header("Location: liste.php");
+        header("Location: /equipements");
         exit();
     }
 }

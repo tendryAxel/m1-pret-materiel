@@ -1,5 +1,5 @@
 <?php
-require_once "helper.php";
+require_once "helpers.php";
 
 function repartir(string $methode, string $chemin, array $routes): void
 {
@@ -16,7 +16,7 @@ function repartir(string $methode, string $chemin, array $routes): void
         }
 
         array_shift($trouve);
-        $action(...array_map(chemin_courant(...), $trouve));
+        $action(...array_map(fn($match) => $match[0], $trouve));
         return;
     }
 

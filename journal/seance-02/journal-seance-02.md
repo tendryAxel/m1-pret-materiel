@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU005826 |
 | **Nom et prénom** | RAKOTONIRINA Tendriniaina Axel |
 | **Date** | 22/12/2026 |
-| **Durée réelle** |  |
+| **Durée réelle** | 7h |
 | **Dépôt public** | https://github.com/tendryAxel/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
 | **Dernier commit** |  |
@@ -189,45 +189,58 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 ## 8\. Auto-évaluation finale (sans IA, de mémoire)
 
 **1\. Différence entre GET et POST, avec un usage de chacun dans l'application**
+> - GET permet de récuperer une valeur, comme un filtre
+> - POST permet de sauvegarder une valeur, comme un formulaire
 
 **2\. Pourquoi une requête préparée plutôt qu'une concaténation ?**
+> Un requête préparée permet de gérer les vulnerabilités commun, mais aussi de gérer automatiquement les types comme les nombres et date
 
 **3\. Rôle de `htmlspecialchars`, et faille évitée**
+> Il permet de nettoyer l'entrée de l'utilisateur pour éviter les caractères ou textes suspects ou dangereux
 
 **4\. Pourquoi rediriger après un POST réussi ?**
+> Pour éviter de renvoyé le POST si l'utilisateur actualise la page
 
 **5\. Différence entre `include` et `require`**
+> `include` lance un code et remplace les erreurs par des warning, `require` les remplace par des fatal error
 
 **6\. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
+> - Duplication de code
+> - Navigation difficile
 
 ---
 
 ## 9\. Bilan
 
-- **Une notion maintenant claire** :  
-- **Une notion encore floue** :  
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  
-- **Part du travail assistée par l'IA** (estimation en %) :  
-- **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3\) : 1\. 2\. 3\.  
-- **Question à poser en début de séance 3** :
+- **Une notion maintenant claire** :  php pdo
+- **Une notion encore floue** :  dates en php
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  ❌
+- **Part du travail assistée par l'IA** (estimation en %) :  .1%
+- **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3\) :
+> 1\. Les requêtes sql
+>
+> 2\. La navigation
+> 
+> 3\. La gestion du retour des equipements
+- **Question à poser en début de séance 3** : ❌
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 | :---- | :---- | :---- | :---- | :---- |
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ✅ |
+| Connexion et requêtes avec PDO | ☐ | ☐ | ✅ | ☐ |
+| Requêtes préparées | ☐ | ☐ | ☐ | ✅ |
+| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ✅ |
+| Échappement et failles XSS | ☐ | ☐ | ☐ | ✅ |
 
 ---
 
 ## 10\. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base sans erreur  
-- [ ] Numéro ETU renseigné en tête de journal  
-- [ ] Journal placé dans `journal/seance-02/` du dépôt public  
-- [ ] Captures dans `journal/seance-02/captures/`  
-- [ ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés  
-- [ ] Tag `seance-02` créé et poussé
+- [x] `php init.php` recrée la base sans erreur  
+- [x] Numéro ETU renseigné en tête de journal  
+- [x] Journal placé dans `journal/seance-02/` du dépôt public  
+- [x] Captures dans `journal/seance-02/captures/`  
+- [x] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés  
+- [x] Tag `seance-02` créé et poussé

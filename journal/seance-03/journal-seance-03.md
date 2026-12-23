@@ -40,7 +40,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | :---- | :---- | :---- | :---- | :---- |
 | 14:04 | 1 | <ul><li>Test de <pre><code><?php</br>header('Content-Type: text/plain; charset=UTF-8');</br></br>echo 'Méthode : ' . $_SERVER['REQUEST_METHOD'] . "\n";</br>echo 'URI      : ' . $_SERVER['REQUEST_URI'] . "\n";</br>echo 'Chemin   : ' . parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) . "\n";</br>echo 'Requête  : ' . ($_SERVER['QUERY_STRING'] ?? '') . "\n";</br>?></code></pre> avec le lien `http://localhost:8000/equipements/3?q=cam` qui donne <pre><code>Méthode : GET</br>URI      : /equipements/3?q=cam</br>Chemin   : /equipements/3</br>Requête  : q=cam</code></pre></li><li>Créer des helpers et db connection functions</li></ul> | Utilisation de php | Lire des documentation et exemples de code php |
 | 15:00 | 2 | <ul><li>Créer des routes</li></ul> | <ul><li>L'usage de regex</li></ul> | <ul><li>Test with https://regex101.com/</li></ul> |
-|  | 3 | Compléter src/helpers.php, src/actions.php, templates/layout.php, templates/*.php |  |  |
+| 18:38 | 3 | Compléter src/helpers.php, src/actions.php, templates/layout.php, templates/*.php |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
@@ -64,6 +64,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
 > Réponse :
+> Un seul ficher php est accessible depuis l'url
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 

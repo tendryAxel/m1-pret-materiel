@@ -9,15 +9,15 @@ $style_current = "border border-2 border-primary rounded-5";
 
     <div class="collapse" id="nav-links">
         <li class="d-flex flex-column h-25 justify-content-around">
-            <a href="/" class="<?= str_contains($_SERVER['REQUEST_URI'], "/index.php") ? $style_current : "" ?>">Accueil</a>
-            <a href="/equipements" class="<?= (str_contains($_SERVER['REQUEST_URI'], "/liste.php") || str_contains($_SERVER['REQUEST_URI'], "/detail.php")) ? $style_current : "" ?>">Équipements</a>
-            <a href="/prets/nouveau" class="<?= str_contains($_SERVER['REQUEST_URI'], "/formulaire.php") ? $style_current : "" ?>">Nouveau prêt</a>
+            <a href="/" class="<?= $_SERVER['REQUEST_URI'] == "/" ? $style_current : "" ?>">Accueil</a>
+            <a href="/equipements" class="<?= str_contains($_SERVER['REQUEST_URI'], "/equipements") ? $style_current : "" ?>">Équipements</a>
+            <a href="/prets/nouveau" class="<?= str_contains($_SERVER['REQUEST_URI'], "/prets/nouveau") ? $style_current : "" ?>">Nouveau prêt</a>
         </li>
     </div>
     <li class="d-none d-md-inline-flex w-75 justify-content-around align-items-center">
-    <a href="/" class="<?= str_contains($_SERVER['REQUEST_URI'], "/index.php") ? $style_current : "" ?>">Accueil</a>
-    <a href="/equipements" class="<?= (str_contains($_SERVER['REQUEST_URI'], "/liste.php") || str_contains($_SERVER['REQUEST_URI'], "/detail.php")) ? $style_current : "" ?>">Équipements</a>
-    <a href="/prets/nouveau" class="<?= str_contains($_SERVER['REQUEST_URI'], "/formulaire.php") ? $style_current : "" ?>">Nouveau prêt</a>
+    <a href="/" class="<?= $_SERVER['REQUEST_URI'] == "/" ? $style_current : "" ?>">Accueil</a>
+    <a href="/equipements" class="<?= str_contains($_SERVER['REQUEST_URI'], "/equipements") ? $style_current : "" ?>">Équipements</a>
+    <a href="/prets/nouveau" class="<?= str_contains($_SERVER['REQUEST_URI'], "/prets/nouveau") ? $style_current : "" ?>">Nouveau prêt</a>
     </li>
     <button id="theme" class="btn">☀️</button>
 </header>

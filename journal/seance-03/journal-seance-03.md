@@ -141,16 +141,23 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 ## 8\. Auto-évaluation finale (sans IA, de mémoire)
 
 **1\. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**
+> Un point d'entrée consiste à exposer le chemin / seulement pour mieux gérer les accès à l'application, les utilisateurs n'ont plus accès à des données sensibles tel que la base de données
 
 **2\. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
+> Pour des questions de d'organisation et de sécurité
 
 **3\. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
+> `$_SERVER['REQUEST_URI']` contient le chemin et les query paramètres
 
 **4\. Quelle différence entre une erreur 404 et une erreur 405 ?**
+> 404 indique une page non trouvée, 405 indique un chemin trouvée mais avec le mauvais verbe http
 
 **5\. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**
+> `ob_start()` permet de commencer l'enregistrement d'un buffer et `ob_get_clean()` ferme le buffer et return son contenu
 
 **6\. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
+> - Le nombre de path paramètres n'est pas flexible
+> - Duplication de certaines commande SQL
 
 ---
 

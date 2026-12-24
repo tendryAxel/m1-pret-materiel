@@ -8,7 +8,7 @@
 | **Durée réelle** | 5h |
 | **Dépôt public** | https://github.com/tendryAxel/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** |  |
+| **Dernier commit** | 45d64609e3f9d4996ecb6c05c225aa4a28261785 |
 | **Système et version de PHP** | Linux, PHP 8.5.14 |
 
 ---
@@ -193,4 +193,4 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 - [x] Journal placé dans `journal/seance-03/` du dépôt public  
 - [x] Captures dans `journal/seance-03/captures/`  
 - [x] Sources placées dans `seance-03/`, commits poussés  
-- [ ] Tag `seance-03` créé et poussé
+- [x] Tag `seance-03` créé et poussé

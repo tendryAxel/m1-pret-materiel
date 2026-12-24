@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU005826 |
 | **Nom et prénom** | RAKOTONIRINA Tendriniaina Axel |
 | **Date** | 23/12/2026 |
-| **Durée réelle** |  |
+| **Durée réelle** | 5h |
 | **Dépôt public** | https://github.com/tendryAxel/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
 | **Dernier commit** |  |
@@ -163,31 +163,34 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 9\. Bilan
 
-- **Une notion maintenant claire** :  
-- **Une notion encore floue** :  
+- **Une notion maintenant claire** :  Rendu de page venant de php
+- **Une notion encore floue** :  regex
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  
-- **Part du travail assistée par l'IA** (estimation en %) :  
-- **Trois limites de mon code actuel (pour la séance 4\)** : 1\. 2\. 3\.  
+- **Part du travail assistée par l'IA** (estimation en %) :  .1%
+- **Trois limites de mon code actuel (pour la séance 4\)** : 
+> - Le nombre de path paramètres n'est pas flexible
+> - Duplication de certaines commande SQL
+> - Mauvaise gestion du retour
 - **Question à poser en début de séance 4** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 | :---- | :---- | :---- | :---- | :---- |
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ✅ |
+| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ✅ |
+| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ✅ |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ✅ |
+| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ✅ |
 
 ---
 
 ## 10\. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application  
-- [ ] Aucun fichier PHP hors de `public/index.php` n'est accessible directement  
-- [ ] Numéro ETU renseigné en tête de journal  
-- [ ] Journal placé dans `journal/seance-03/` du dépôt public  
-- [ ] Captures dans `journal/seance-03/captures/`  
-- [ ] Sources placées dans `seance-03/`, commits poussés  
+- [x] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application  
+- [x] Aucun fichier PHP hors de `public/index.php` n'est accessible directement  
+- [x] Numéro ETU renseigné en tête de journal  
+- [x] Journal placé dans `journal/seance-03/` du dépôt public  
+- [x] Captures dans `journal/seance-03/captures/`  
+- [x] Sources placées dans `seance-03/`, commits poussés  
 - [ ] Tag `seance-03` créé et poussé

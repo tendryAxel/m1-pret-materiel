@@ -69,6 +69,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
 > Réponse :
+> Toute donnée sensible ne doit être exposée publiquement
 
 ---
 

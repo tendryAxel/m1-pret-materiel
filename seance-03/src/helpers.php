@@ -1,4 +1,6 @@
 <?php
+require("config.php");
+
 function chemin_courant(): string
 {
     $chemin = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/';
@@ -32,4 +34,8 @@ function erreur(int $code, string $message) {
         "Erreur"
     );
     exit();
+}
+function ajouter_acces_log(string $date, string $méthode, string $chemin, int $code_reponse) {
+    $txt = "Date: " . $date . " Method: " . $méthode . " Chemin: " . $chemin . " Code Reponse: " . $code_reponse . "\n";
+    file_put_contents(constant("LOG_FILE"), $txt, FILE_APPEND);
 }

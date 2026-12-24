@@ -18,11 +18,14 @@ function repartir(string $methode, string $chemin, array $routes): void
         $text = $trouve[0];
         preg_match('/\d+/', $text, $value);
         $action(...$value);
+        ajouter_acces_log(date('Y-m-d\TH:i:sP'), $methode, $chemin, 200);
         return;
     }
 
     if ($chemin_connu) {
+        ajouter_acces_log(date('Y-m-d\TH:i:sP'), $methode, $chemin, 405);
         erreur(405, 'Méthode non autorisée pour cette adresse.');
     }
+    ajouter_acces_log(date('Y-m-d\TH:i:sP'), $methode, $chemin, 404);
     erreur(404, 'Page introuvable.');
 }

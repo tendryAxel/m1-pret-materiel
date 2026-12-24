@@ -43,7 +43,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 18:38 | 3 | Compléter src/helpers.php, src/actions.php, templates/layout.php, templates/*.php |  |  |
 | 06:00 | 4 | Test de routes http | /retour ne se comporte pas comme prévu | Modifier le code |
 | 06:12 | 5 | Demonstration de l'utilisation du dossier public |  |  |
-|  | 6 |  |  |  |
+| 06:38 | 6 | Écrire un log après chaque requête | Ajouter du texte dans un fichier | Lire et utiliser https://www.php.net/manual/en/function.file-put-contents.php |
 
 ### Questions posées par le TP
 
@@ -130,10 +130,11 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7\. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :  
-- **Démarche suivie** :  
-- **Résultat** (captures dans `journal/seance-03/captures/`) :  
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) :  C
+- **Démarche suivie** :  Écrire un log après chaque requête 
+- **Résultat** (captures dans `journal/seance-03/captures/`) : 
+![alt text](log.png) 
+- **Limites constatées** : Je ne peux pas distinguer les 200 et les redirections
 
 ---
 

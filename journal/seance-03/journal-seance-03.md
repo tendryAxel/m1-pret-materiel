@@ -42,7 +42,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 15:00 | 2 | <ul><li>Créer des routes</li></ul> | <ul><li>L'usage de regex</li></ul> | <ul><li>Test with https://regex101.com/</li></ul> |
 | 18:38 | 3 | Compléter src/helpers.php, src/actions.php, templates/layout.php, templates/*.php |  |  |
 | 06:00 | 4 | Test de routes http | /retour ne se comporte pas comme prévu | Modifier le code |
-|  | 5 |  |  |  |
+| 06:12 | 5 | Demonstration de l'utilisation du dossier public |  |  |
 |  | 6 |  |  |  |
 
 ### Questions posées par le TP
@@ -90,10 +90,14 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 ## 4\. Expérience de la partie 5 : exposer la base
 
-- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :  
-- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :  
-- **Explication du risque** :  
+- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** : 
+> Code 200 et téléchargement de la base
+- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :
+> Code 404  
+- **Explication du risque** :
+> Mettre des données sensibles dans /public autorise les utilisateurs à avoir accès à ces données sensibles
 - **Règle d'architecture retenue** :
+> Gérer le contenu exposé en public
 
 ---
 
@@ -110,18 +114,6 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée, avec la raison** :  
 - **Vérification effectuée (documentation, test, relecture du code)** :  test sur navigateur
 - **Apprentissage (une phrase, avec vos mots)** : il faut capturer le buffer avec `ob_start()` et `ob_get_clean()` pour l'utiliser dans le layout
-
-### Échange n° 2
-
-- **Partie / niveau** :  
-- **Essai seul avant le prompt (durée, résultat)** :  
-- **Prompt envoyé** :  
-- **Réponse retenue (résumé)** :  
-- **Réponse rejetée ou modifiée, avec la raison** :  
-- **Vérification effectuée (documentation, test, relecture du code)** :  
-- **Apprentissage (une phrase, avec vos mots)** :
-
-*(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
 

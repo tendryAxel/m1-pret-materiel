@@ -173,6 +173,14 @@ function action_retour(int $id)
 {
     $pdo = connecter();
 
+    $statement = $pdo->prepare('SELECT * FROM equipements WHERE id = ?;');
+    $statement->execute([$id]);
+    $fetched = $statement->fetch();
+
+    if ($fetched['etat'] != "Prêté") {
+        erreur(400, "Equipement non Prêté");
+    }
+
     $statement = $pdo->prepare('UPDATE equipements SET etat = \'Disponible\' WHERE id = ?;');
     $statement->execute([$id]);
     $statement = $pdo->prepare('UPDATE prets SET date_retour_effective = date(\'now\') WHERE equipement_id = ?;');

@@ -41,7 +41,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 14:04 | 1 | <ul><li>Test de <pre><code><?php</br>header('Content-Type: text/plain; charset=UTF-8');</br></br>echo 'Méthode : ' . $_SERVER['REQUEST_METHOD'] . "\n";</br>echo 'URI      : ' . $_SERVER['REQUEST_URI'] . "\n";</br>echo 'Chemin   : ' . parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) . "\n";</br>echo 'Requête  : ' . ($_SERVER['QUERY_STRING'] ?? '') . "\n";</br>?></code></pre> avec le lien `http://localhost:8000/equipements/3?q=cam` qui donne <pre><code>Méthode : GET</br>URI      : /equipements/3?q=cam</br>Chemin   : /equipements/3</br>Requête  : q=cam</code></pre></li><li>Créer des helpers et db connection functions</li></ul> | Utilisation de php | Lire des documentation et exemples de code php |
 | 15:00 | 2 | <ul><li>Créer des routes</li></ul> | <ul><li>L'usage de regex</li></ul> | <ul><li>Test with https://regex101.com/</li></ul> |
 | 18:38 | 3 | Compléter src/helpers.php, src/actions.php, templates/layout.php, templates/*.php |  |  |
-|  | 4 |  |  |  |
+| 06:00 | 4 | Test de routes http | /retour ne se comporte pas comme prévu | Modifier le code |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
 
@@ -83,7 +83,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | `GET /equipements/abc` | 404 Not Found | ✅ |
 | `POST /equipements` | 405 Method Not Allowed | ✅ |
 | `GET /prets/3/retour` | 405 Method Not Allowed | ✅ |
-| `POST /prets/3/retour` (prêt déjà rendu) | 302 Found | ❌ |
+| `POST /prets/3/retour` (prêt déjà rendu) | 400 Bad Request <pre><code><p class="text-danger">Error Equipement non Prêté </br> code 400</p></code></pre> | ✅ |
 | `GET /index.php` | 404 Not Found | ✅ |
 
 ---

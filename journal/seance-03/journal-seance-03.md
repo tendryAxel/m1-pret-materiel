@@ -76,15 +76,15 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 | :---- | :---- | :---- |
-| `GET /` |  |  |
-| `GET /equipements/` |  |  |
-| `GET /equipements/3?q=x` |  |  |
-| `GET /equipements/999` |  |  |
-| `GET /equipements/abc` |  |  |
-| `POST /equipements` |  |  |
-| `GET /prets/3/retour` |  |  |
-| `POST /prets/3/retour` (prêt déjà rendu) |  |  |
-| `GET /index.php` |  |  |
+| `GET /` | 200 OK | ✅ |
+| `GET /equipements/` | 200 OK | ✅ |
+| `GET /equipements/3?q=x` | 200 OK | ✅ |
+| `GET /equipements/999` | 404 Not Found | ✅ |
+| `GET /equipements/abc` | 404 Not Found | ✅ |
+| `POST /equipements` | 405 Method Not Allowed | ✅ |
+| `GET /prets/3/retour` | 405 Method Not Allowed | ✅ |
+| `POST /prets/3/retour` (prêt déjà rendu) | 302 Found | ❌ |
+| `GET /index.php` | 404 Not Found | ✅ |
 
 ---
 

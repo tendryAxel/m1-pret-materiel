@@ -3,7 +3,7 @@ namespace App\Core;
 
 require __DIR__ . '/../../app/autoload.php';
 
-use const Src\DB_FILE;
+use const Config\Config\DB_FILE;
 
 use PDO;
 

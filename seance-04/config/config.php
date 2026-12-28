@@ -1,5 +1,5 @@
 <?php
-namespace Src;
+namespace Config\Config;
 
 const RACINE = __DIR__ . "/../public";
 const DB_FILE = __DIR__ . "/../data/pret.sqlite";

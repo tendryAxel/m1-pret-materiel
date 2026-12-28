@@ -1,7 +1,7 @@
 <?php
 namespace App\Core;
 
-require_once "./config/config.php";
+require __DIR__ . '/../../app/autoload.php';
 
 use const Src\DB_FILE;
 

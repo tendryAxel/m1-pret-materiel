@@ -1,7 +1,7 @@
 <?php
 namespace App\Models;
 
-require "./app/Core/Database.php";
+require __DIR__ . '/../../app/autoload.php';
 
 use App\Core\Database;
 
@@ -9,23 +9,23 @@ class Equipement
 {
     public static function trouver(int $id): array|false
     {
-    $stmt = Database::connexion()->prepare('SELECT * FROM equipements WHERE id = :id');
+    $stmt = Database::connecter()->prepare('SELECT * FROM equipements WHERE id = :id');
         $stmt->execute([':id' => $id]);
         return $stmt->fetchAll();
     }
     public static function tous(string $recherche = ''): array|false
     {
         if ($recherche == '') {
-            $stmt = Database::connexion()->prepare('SELECT * FROM equipements');
+            $stmt = Database::connecter()->query('SELECT * FROM equipements');
         } else {
-            $stmt = Database::connexion()->prepare('SELECT * FROM equipements WHERE reference LIKE :recherche OR designation LIKE :reference');
+            $stmt = Database::connecter()->prepare('SELECT * FROM equipements WHERE reference LIKE :recherche OR designation LIKE :reference');
             $stmt->execute([':recherche' => "%".$recherche."%"]);
         }
         return $stmt->fetchAll();
     }
     public static function disponibles(): array|false
     {
-        $stmt = Database::connexion()->prepare('SELECT * FROM equipements WHERE etat = :etat');
+        $stmt = Database::connecter()->prepare('SELECT * FROM equipements WHERE etat = :etat');
         $stmt->execute([':etat' => 'Disponible']);
         return $stmt->fetchAll();
     }
@@ -36,7 +36,7 @@ class Equipement
     }
     public static function decompte(): array|false
     {
-        $stmt = Database::connexion()->execute('SELECT etat, COUNT(*) as count FROM equipements GROUP BY etat');
+        $stmt = Database::connecter()->query('SELECT etat, COUNT(*) as count FROM equipements GROUP BY etat');
         return $stmt->fetchAll();
     }
 }

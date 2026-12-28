@@ -34,7 +34,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
-|  | 1 |  |  |  |
+|  | 1 | <ul><li>Changer la méthode de connexion à la base de données</li><li>Créer des modèles</li></ul> |  |  |
 |  | 2 |  |  |  |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
@@ -44,6 +44,9 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 ### Questions posées par le TP
 
 **Partie 1 : que signifie `static` devant une méthode ? Pourquoi la connexion est-elle conservée dans une propriété statique ? Quelle différence entre `self::` et `$this->` ?**
+> - static signifie qu'une méthode n'as pas besoin d'une instance the la class pour être utilisée
+> - la connexion est conservée dans une propriété statique pour la rendre accessible et utilisable par les méthodes static
+> - `self` indique la class (en static), `this` indique une instance de la class
 
 > Réponse :
 

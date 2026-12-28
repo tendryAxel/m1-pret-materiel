@@ -3,18 +3,16 @@ namespace App\Core;
 
 class Request
 {
-    public static function methode(): string
-    {
-        return $_SERVER['REQUEST_METHOD'];
+    public string $methode;
+    public string $chemin;
+
+    public function __construct() {
+        $this->methode = $_SERVER['REQUEST_METHOD'];
+        $this->chemin = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/';
+        $this->chemin = $this->chemin === '/' ? '/' : rtrim($this->chemin, '/');
     }
 
-    public static function chemin(): string
-    {
-        $chemin = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/';
-        return $chemin === '/' ? '/' : rtrim($chemin, '/');
-    }
-
-    public static function get(string $cle): string|false
+    public function get(string $cle): string|false
     {
         if (!array_key_exists($cle, $_GET)) {
             return false;
@@ -26,7 +24,7 @@ class Request
         return $value;
     }
 
-    public static function post(string $cle): string|false
+    public function post(string $cle): string|false
     {
         if (!array_key_exists($cle, $_POST)) {
             return false;

@@ -35,7 +35,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
 | 15:35 | 1 | <ul><li>Changer la méthode de connexion à la base de données</li><li>Créer des modèles</li></ul> |  |  |
-|  | 2 | Autoload fichier a partir de l'importation |  |  |
+| 17:51 | 2 | Autoload fichier a partir de l'importation |  |  |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
@@ -53,6 +53,8 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
 > Réponse :
+> - php appelle la fonction du chargeur pour la classe quand une de ces méthodes est utilisée
+> - Si le nom du fichier ne correspond pas au nom de la classe, le require ne marchera pas
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 

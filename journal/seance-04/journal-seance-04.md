@@ -36,7 +36,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | :---- | :---- | :---- | :---- | :---- |
 | 15:35 | 1 | <ul><li>Changer la méthode de connexion à la base de données</li><li>Créer des modèles</li></ul> |  |  |
 | 17:51 | 2 | Autoload fichier a partir de l'importation |  |  |
-|  | 3 |  |  |  |
+|  | 3 | <ul><li>Créer Request et Router</li></ul> |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |

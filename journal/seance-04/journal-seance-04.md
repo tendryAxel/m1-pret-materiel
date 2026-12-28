@@ -26,6 +26,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Expliquer une règle de dépendance entre couches | ✅ | ☐ | ☐ | ☐ |
 
 Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit traiter.
+> - Duplication de certaines commande SQL
 
 ---
 

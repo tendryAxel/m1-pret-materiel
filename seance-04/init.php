@@ -1,9 +1,8 @@
 <?php
 require_once "./config/config.php";
-require __DIR__ . '/app/autoload.php';
+require RACINE_APP . '/autoload.php';
 
 use App\Core\Database;
-use const Config\Config\DB_FILE;
 
 if (!is_dir(dirname(DB_FILE))) {
     mkdir(dirname(DB_FILE), 0777, true);

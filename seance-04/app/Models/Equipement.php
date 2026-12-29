@@ -1,7 +1,7 @@
 <?php
 namespace App\Models;
 
-require __DIR__ . '/../../app/autoload.php';
+require RACINE_APP . '/autoload.php';
 
 use App\Core\Database;
 

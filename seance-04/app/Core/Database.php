@@ -1,9 +1,7 @@
 <?php
 namespace App\Core;
 
-require __DIR__ . '/../../app/autoload.php';
-
-use const Config\Config\DB_FILE;
+require RACINE_APP . '/autoload.php';
 
 use PDO;
 

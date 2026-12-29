@@ -10,6 +10,6 @@ class Controller
         ob_start();
         require $gabarit;
         $contenu = ob_get_clean();
-        include __DIR__ . "/../Views/layout.php";
+        include RACINE_APP . "/Views/layout.php";
     }
 }

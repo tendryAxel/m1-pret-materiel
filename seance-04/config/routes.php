@@ -2,7 +2,7 @@
 
 use App\Controllers\AccueilController;
 
-require __DIR__ . '/../app/autoload.php';
+require RACINE_APP . '/autoload.php';
 
 return [
     ['GET',  '#^/$#',                       [AccueilController::class, 'index']],

@@ -2,7 +2,7 @@
 
 namespace App\Core;
 
-require __DIR__ . '/../../app/autoload.php';
+require RACINE_APP . '/autoload.php';
 
 class Router {
     public array $routes;

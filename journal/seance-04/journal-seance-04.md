@@ -78,19 +78,19 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 | :---- | :---- | :---- |
-| Nombre de vérifications écrites et nombre réussies |  |  |
-| `grep -rn "Database" app/Controllers app/Views` |  |  |
-| \`grep \-rnE "echo | \<html | \<div" app/Models\` |
-| \`grep \-rnE "\$\_GET | \$\_POST" app/Models app/Views\` |  |
-| Routes de la séance 3 conservées (codes 200, 404, 405, 302\) |  |  |
+| Nombre de vérifications écrites et nombre réussies | 23 | Oui |
+| `grep -rn "Database" app/Controllers app/Views` | 3 lignes | Non |
+| `grep -rnE "echo\|<html\|<div" app/Models` | ❌ | Oui |
+| `grep -rnE "\$_GET\|\$_POST" app/Models app/Views` | ❌ | Oui |
+| Routes de la séance 3 conservées (codes 200, 404, 405, 302\) | Oui | Oui |
 
 ---
 
 ## 4\. Expérience A de la partie 5 : modifier une règle de gestion
 
-- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** :  
+- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** : 2 
 - **Même modification dans la séance 2 : fichiers concernés** :  
-- **Conclusion sur la séparation des responsabilités** :
+- **Conclusion sur la séparation des responsabilités** : Plus simple
 
 ---
 
@@ -123,46 +123,57 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 ## 8\. Auto-évaluation finale (sans IA, de mémoire)
 
 **1\. Rôle du modèle, de la vue et du contrôleur, en une phrase chacun**
+> Le modèle permet de faire du SQL, la vue permet de faire le visuel et le contrôleur permet de convertir les requêtes reçues en réponse
 
 **2\. Deux règles de dépendance entre modèle, vue et contrôleur**
+> contrôleur crée les vues et contrôleur appelle les modèles
 
 **3\. Rôle du chargeur automatique et association d'une classe à un fichier**
+> evite de copié le chemin de chaque fichier pour chaque utilisation
 
 **4\. Pourquoi tester un modèle sans passer par le navigateur ?**
+> Pour verifier le comportement du modeles
 
 **5\. Différence entre une méthode `static` et une méthode d'instance, avec un exemple de chaque dans l'application**
+> - Une méthode `static` n'est relié a une instance, tel que `AccueilController::index`
+> - Une méthode d'instance est une méthode qui nécessite une instance de la classe pour fonctionner, il n'y a pas d'exemple dans l'application actuel
 
 **6\. Deux limites de ce MVC fait maison**
+> - Gestion séparé des routes et du Controller
+> - Créer manuel du autoloader
 
 ---
 
 ## 9\. Bilan
 
-- **Une notion maintenant claire** :  
-- **Une notion encore floue** :  
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  
-- **Part du travail assistée par l'IA** (estimation en %) :  
-- **Trois éléments de code écrits à la main qu'une bibliothèque pourrait fournir (pour la séance 5\)** : 1\. 2\. 3\.  
+- **Une notion maintenant claire** : MVC structure
+- **Une notion encore floue** : autoloader
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  `autoload.php`
+- **Part du travail assistée par l'IA** (estimation en %) :  0%
+- **Trois éléments de code écrits à la main qu'une bibliothèque pourrait fournir (pour la séance 5\)** :
+    - SQL
+    - Chemin des Controllers
+    - validation du form
 - **Question à poser en début de séance 5** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 | :---- | :---- | :---- | :---- | :---- |
-| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☐ |
-| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☐ |
-| Écrire un test automatisé simple | ☐ | ☐ | ☐ | ☐ |
-| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☐ |
+| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ✅ |
+| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ✅ | ☐ |
+| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ✅ |
+| Écrire un test automatisé simple | ☐ | ☐ | ✅ | ☐ |
+| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ✅ | ☐ |
 
 ---
 
 ## 10\. Liste de contrôle avant rendu
 
-- [ ] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent  
-- [ ] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles  
-- [ ] Numéro ETU renseigné en tête de journal  
-- [ ] Journal placé dans `journal/seance-04/` du dépôt public  
-- [ ] Captures dans `journal/seance-04/captures/`  
-- [ ] Sources placées dans `seance-04/`, commits poussés  
+- [x] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent  
+- [x] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles  
+- [x] Numéro ETU renseigné en tête de journal  
+- [x] Journal placé dans `journal/seance-04/` du dépôt public  
+- [x] Captures dans `journal/seance-04/captures/`  
+- [x] Sources placées dans `seance-04/`, commits poussés  
 - [ ] Tag `seance-04` créé et poussé

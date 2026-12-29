@@ -2,6 +2,8 @@
 
 namespace App\Core;
 
+require __DIR__ . '/../../app/autoload.php';
+
 class Router {
     public array $routes;
 
@@ -13,7 +15,7 @@ class Router {
     {
         $chemin_connu = false;
 
-        foreach ($this->routes as [$methode_route, $motif, $action]) {
+        foreach ($this->routes as [$methode_route, $motif, [$controller, $action]]) {
             if (preg_match($motif, $request->chemin, $trouve) !== 1) {
                 continue;
             }
@@ -25,7 +27,7 @@ class Router {
 
             $text = $trouve[0];
             preg_match('/\d+/', $text, $value);
-            $action(...$value);
+            $controller::$action(...$value);
             ajouter_acces_log(date('Y-m-d\TH:i:sP'), $request->methode, $request->chemin, 200);
             return;
         }

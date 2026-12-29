@@ -13,14 +13,6 @@ function e(?string $texte): string
 
 function classe_etat() {}
 function url() {}
-function vue(string $gabarit, array $donnees, string $titre) {
-    extract($donnees);
-
-    ob_start();
-    require $gabarit;
-    $contenu = ob_get_clean();
-    include "../templates/layout.php";
-}
 function rediriger() {}
 function erreur(int $code, string $message) {
     http_response_code($code);

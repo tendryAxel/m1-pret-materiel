@@ -2,10 +2,6 @@
 require_once "../src/helpers.php";
 require_once "../src/db.php";
 
-function action_accueil()
-{
-    vue(__DIR__ . "/../templates/accueil.php", [], "accueil");
-}
 function action_liste()
 {
     $pdo = connecter();

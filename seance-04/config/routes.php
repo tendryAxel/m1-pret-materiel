@@ -1,6 +1,11 @@
 <?php
+
+use App\Controllers\AccueilController;
+
+require __DIR__ . '/../app/autoload.php';
+
 return [
-    ['GET',  '#^/$#',                       'action_accueil'],
+    ['GET',  '#^/$#',                       [AccueilController::class, 'index']],
     ['GET',  '#^/equipements$#',            'action_liste'],
     ['GET',  '#^/equipements/\d+$#',        'action_detail'],
     ['GET',  '#^/prets/nouveau$#',          'action_formulaire'],

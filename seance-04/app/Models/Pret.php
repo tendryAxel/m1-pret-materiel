@@ -98,7 +98,7 @@ class Pret
             $valeurs["email"],
             $valeurs["date_sortie"]->format(DATETIME_TO_DATETIME_LOCAL_FORMAT),
             $valeurs["date_retour"]->format(DATETIME_TO_DATETIME_LOCAL_FORMAT),
-            $valeurs["remarques"]
+            $valeurs["remarques"] ?? null
         ]);
         $statement = Database::connecter()->prepare('UPDATE equipements SET etat = \'Prêté\' WHERE id = ?;');
         $statement->execute([$valeurs["equipement"]]);

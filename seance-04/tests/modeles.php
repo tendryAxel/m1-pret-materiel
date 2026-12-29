@@ -3,6 +3,8 @@
 namespace Test;
 
 use App\Models\Pret;
+use DateTime;
+require __DIR__ ."/../app/helpers.php";
 
 define('TEST_FOLDER', __DIR__);
 define('DB_FILE', ':memory:');
@@ -61,8 +63,9 @@ $succes = Pret::valider([
     "name"        => "Rakoto",
     "email"       => "rakoto@example.com",
     "equipement"  => 1,
-    "date_sortie" => "2026-12-01",
-    "date_retour" => "2026-12-10",
+    "date_sortie" => new DateTime("2026-12-01"),
+    "date_retour" => new DateTime("2026-12-10"),
+    
 ]);
 verifier_non_null($succes, "Prêt valide");
 verifier_egal(count($succes), 0, "Prêt valide : aucune erreur");
@@ -71,8 +74,8 @@ $email_invalide = Pret::valider([
     "name"        => "Rakoto",
     "email"       => "rakoto.example.com",
     "equipement"  => 1,
-    "date_sortie" => "2026-12-01",
-    "date_retour" => "2026-12-10",
+    "date_sortie" => new DateTime("2026-12-01"),
+    "date_retour" => new DateTime("2026-12-10"),
 ]);
 verifier_egal(count($email_invalide), 1, "Email sans @ : une seule erreur");
 verifier(in_array("L'email doit être valide", $email_invalide), "Email sans @ : bon message");
@@ -81,8 +84,24 @@ $equipement_prete = Pret::valider([
     "name"        => "Rakoto",
     "email"       => "rakoto@example.com",
     "equipement"  => 2,
-    "date_sortie" => "2026-12-01",
-    "date_retour" => "2026-12-10",
+    "date_sortie" => new DateTime("2026-12-01"),
+    "date_retour" => new DateTime("2026-12-10"),
 ]);
 verifier_egal(count($equipement_prete), 1, "Equipement déjà prêté : une seule erreur");
 verifier(in_array('equipement 2 est Prêté', $equipement_prete), "Equipement déjà prêté : bon message");
+
+// Pret::enregistrer
+$id = 1;
+$equipement_1_avant_enregistrer = Equipement::trouver($id);
+verifier_non_null($equipement_1_avant_enregistrer, "La recherche de l'équipement avec l'ID 1");
+verifier_egal($equipement_1_avant_enregistrer["etat"], 'Disponible', "L'etat' est Disponible");
+Pret::enregistrer([
+    "name"        => "Rakoto",
+    "email"       => "rakoto@example.com",
+    "equipement"  => $id,
+    "date_sortie" => new DateTime("2026-12-01"),
+    "date_retour" => new DateTime("2026-12-10"),
+]);
+$equipement_1_apres_enregistrer = Equipement::trouver($id);
+verifier_non_null($equipement_1_apres_enregistrer, "La recherche de l'équipement avec l'ID 1");
+verifier_egal($equipement_1_apres_enregistrer["etat"], 'Prêté', "L'etat' est Prêté");

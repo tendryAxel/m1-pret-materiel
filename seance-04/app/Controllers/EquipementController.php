@@ -17,6 +17,13 @@ class EquipementController extends Controller
         return self::vue(RACINE_APP . "/Views/liste.php", ['equipements' => $equipements, 'q' => $q], "Liste de matériel");
     }
 
+    public static function jsonList(){
+        $q = Request::get('q');
+        $equipements = Equipement::tous(recherche: $q);
+        
+        return self::json($equipements);
+    }
+
     public static function detail(int $id)
     {
         $equipement = Equipement::trouver($id);

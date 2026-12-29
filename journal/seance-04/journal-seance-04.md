@@ -39,7 +39,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 10:49 | 3 | Créer Request, Router et Controller |  |  |
 | 13:06 | 4 | Créer des tests | La persistance n'est pas retirée si le code s'arrête en plein milieu de l'exécution | Remplacer l'utilisation de fichier par `:memory:` |
 | 13:45 | 5 | Ajouter une verification pour éviter les 14 jours d'un prêt |  |  |
-|  | 6 |  |  |  |
+| 13:53 | 6 | Ajouter un chemin pour les json |  |  |
 
 ### Questions posées par le TP
 
@@ -96,29 +96,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 ## 5\. Journal IA
 
-Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
-
-### Échange n° 1
-
-- **Partie / niveau** :  
-- **Essai seul avant le prompt (durée, résultat)** :  
-- **Prompt envoyé** :  
-- **Réponse retenue (résumé)** :  
-- **Réponse rejetée ou modifiée, avec la raison** :  
-- **Vérification effectuée (documentation, test, relecture du code)** :  
-- **Apprentissage (une phrase, avec vos mots)** :
-
-### Échange n° 2
-
-- **Partie / niveau** :  
-- **Essai seul avant le prompt (durée, résultat)** :  
-- **Prompt envoyé** :  
-- **Réponse retenue (résumé)** :  
-- **Réponse rejetée ou modifiée, avec la raison** :  
-- **Vérification effectuée (documentation, test, relecture du code)** :  
-- **Apprentissage (une phrase, avec vos mots)** :
-
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+aucun usage
 
 ---
 
@@ -134,9 +112,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7\. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :  
-- **Démarche suivie** :  
+- **Défi choisi** (A, B, C ou D) :  C
+- **Démarche suivie** : Changer le header et echo le json
 - **Résultat** (captures dans `journal/seance-04/captures/`) :  
+![alt text](captures/curl.png)
 - **Limites constatées** :
 
 ---

@@ -36,7 +36,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
-|  | 1 |  |  |  |
+| 16:48 | 1 | Remplacer autoload.php en vendor psr-4 |  |  |
 |  | 2 |  |  |  |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
@@ -48,6 +48,8 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 **Partie 1 : que contient `composer.lock` et pourquoi le versionne-t-on ? Quelle différence entre `composer install` et `composer update` ?**
 
 > Réponse :
+> - `composer.lock` contient les liens pour reproduire l'installation actuel, il faut le versionner pour pouvoir reproduire le setup actuel
+> - `composer install` permet d'installer le contenu de `composer.lock` et `composer update` le met à jour avant d'installer
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 

@@ -6,20 +6,21 @@ use App\Core\Controller;
 use App\Core\Request;
 use App\Models\Equipement;
 use App\Models\Pret;
+use Flight;
 
 class EquipementController extends Controller
 {
     public static function liste()
     {
-        $q = Request::get('q');
-        $equipements = Equipement::tous(recherche: $q);
+        $recherche = trim((string) (Flight::request()->query->q ?? ''));
+        $equipements = Equipement::tous(recherche: $recherche);
 
-        return self::vue(RACINE_APP . "/Views/liste.php", ['equipements' => $equipements, 'q' => $q], "Liste de matériel");
+        return self::vue(RACINE_APP . "/Views/liste.php", ['equipements' => $equipements, 'q' => $recherche], "Liste de matériel");
     }
 
     public static function jsonList(){
-        $q = Request::get('q');
-        $equipements = Equipement::tous(recherche: $q);
+        $recherche = trim((string) (Flight::request()->query->q ?? ''));
+        $equipements = Equipement::tous(recherche: $recherche);
         
         return self::json($equipements);
     }

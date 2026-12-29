@@ -34,9 +34,9 @@ class Router {
 
         if ($chemin_connu) {
             ajouter_acces_log(date('Y-m-d\TH:i:sP'), $request->methode, $request->chemin, 405);
-            erreur(405, 'Méthode non autorisée pour cette adresse.');
+            Controller::erreur(405, 'Méthode non autorisée pour cette adresse.');
         }
         ajouter_acces_log(date('Y-m-d\TH:i:sP'), $request->methode, $request->chemin, 404);
-        erreur(404, 'Page introuvable.');
+        Controller::erreur(404, 'Page introuvable.');
     }
 }

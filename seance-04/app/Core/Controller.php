@@ -12,4 +12,17 @@ class Controller
         $contenu = ob_get_clean();
         include RACINE_APP . "/Views/layout.php";
     }
+
+    public static function erreur(int $code, string $message) {
+        http_response_code($code);
+        self::vue(
+            RACINE_APP . "/Views/erreur.php",
+            [
+                "message" => $message,
+                "code" => $code,
+            ],
+            "Erreur"
+        );
+        exit();
+    }
 }

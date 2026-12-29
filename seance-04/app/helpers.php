@@ -15,16 +15,7 @@ function classe_etat() {}
 function url() {}
 function rediriger() {}
 function erreur(int $code, string $message) {
-    http_response_code($code);
-    vue(
-        __DIR__ . "/../templates/erreur.php",
-        [
-            "message" => $message,
-            "code" => $code,
-        ],
-        "Erreur"
-    );
-    exit();
+    
 }
 function ajouter_acces_log(string $date, string $méthode, string $chemin, int $code_reponse) {
     $txt = "Date: " . $date . " Method: " . $méthode . " Chemin: " . $chemin . " Code Reponse: " . $code_reponse . "\n";

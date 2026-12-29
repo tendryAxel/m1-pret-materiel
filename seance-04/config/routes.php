@@ -8,7 +8,7 @@ require RACINE_APP . '/autoload.php';
 return [
     ['GET',  '#^/$#',                       [AccueilController::class, 'index']],
     ['GET',  '#^/equipements$#',            [EquipementController::class, 'liste']],
-    ['GET',  '#^/equipements/\d+$#',        'action_detail'],
+    ['GET',  '#^/equipements/\d+$#',        [EquipementController::class, 'detail']],
     ['GET',  '#^/prets/nouveau$#',          'action_formulaire'],
     ['POST', '#^/prets/nouveau$#',          'action_enregistrer'],
     ['POST', '#^/prets/\d+/retour$#',       'action_retour'],

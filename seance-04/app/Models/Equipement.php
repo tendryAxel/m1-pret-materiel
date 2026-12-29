@@ -9,9 +9,13 @@ class Equipement
 {
     public static function trouver(int $id): array|false
     {
-    $stmt = Database::connecter()->prepare('SELECT * FROM equipements WHERE id = :id');
+        $stmt = Database::connecter()->prepare('SELECT * FROM equipements WHERE id = :id');
         $stmt->execute([':id' => $id]);
-        return $stmt->fetchAll();
+        $result = $stmt->fetch();
+        if ($result === null) {
+            return false;
+        }
+        return $result;
     }
     public static function tous(string $recherche = ''): array|false
     {
@@ -32,7 +36,7 @@ class Equipement
     public static function estDisponible(int $id): bool
     {
         $equipement = Equipement::trouver($id);
-        return $equipement[0]["etat"] == "Disponible";
+        return $equipement["etat"] == "Disponible";
     }
     public static function decompte(): array|false
     {

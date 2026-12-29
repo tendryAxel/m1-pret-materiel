@@ -22,18 +22,6 @@ function action_detail(int $id)
     $statement->execute([$id]);
     $prets = $statement->fetchAll();
 
-    vue(
-        __DIR__ . "/../templates/detail.php",
-        [
-            'prets' => $prets,
-            'reference' => $reference,
-            'designation' => $designation,
-            'etat' => $etat,
-            'id' => $id,
-        ],
-        "Details de matériel"
-    );
-
 }
 function action_formulaire()
 {

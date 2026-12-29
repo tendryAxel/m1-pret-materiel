@@ -12,7 +12,7 @@ class Request
         $this->chemin = $this->chemin === '/' ? '/' : rtrim($this->chemin, '/');
     }
 
-    public function get(string $cle): string|false
+    public static function get(string $cle): string|false
     {
         if (!array_key_exists($cle, $_GET)) {
             return false;
@@ -24,7 +24,7 @@ class Request
         return $value;
     }
 
-    public function post(string $cle): string|false
+    public static function post(string $cle): string|false
     {
         if (!array_key_exists($cle, $_POST)) {
             return false;

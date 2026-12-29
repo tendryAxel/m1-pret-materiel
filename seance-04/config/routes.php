@@ -1,12 +1,13 @@
 <?php
 
 use App\Controllers\AccueilController;
+use App\Controllers\EquipementController;
 
 require RACINE_APP . '/autoload.php';
 
 return [
     ['GET',  '#^/$#',                       [AccueilController::class, 'index']],
-    ['GET',  '#^/equipements$#',            'action_liste'],
+    ['GET',  '#^/equipements$#',            [EquipementController::class, 'liste']],
     ['GET',  '#^/equipements/\d+$#',        'action_detail'],
     ['GET',  '#^/prets/nouveau$#',          'action_formulaire'],
     ['POST', '#^/prets/nouveau$#',          'action_enregistrer'],

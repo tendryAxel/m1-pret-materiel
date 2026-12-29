@@ -22,7 +22,7 @@ class Equipement
         if ($recherche == '') {
             $stmt = Database::connecter()->query('SELECT * FROM equipements');
         } else {
-            $stmt = Database::connecter()->prepare('SELECT * FROM equipements WHERE reference LIKE :recherche OR designation LIKE :reference');
+            $stmt = Database::connecter()->prepare('SELECT * FROM equipements WHERE reference LIKE :recherche OR designation LIKE :recherche');
             $stmt->execute([':recherche' => "%".$recherche."%"]);
         }
         return $stmt->fetchAll();

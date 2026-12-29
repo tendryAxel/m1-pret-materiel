@@ -24,8 +24,9 @@ class EquipementController extends Controller
         return self::json($equipements);
     }
 
-    public static function detail(int $id)
+    public static function detail(string $id)
     {
+        $id = (int) $id;
         $equipement = Equipement::trouver($id);
 
         if ($equipement === false) {

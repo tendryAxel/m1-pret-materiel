@@ -37,7 +37,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
 | 16:48 | 1 | Remplacer autoload.php en vendor psr-4 |  |  |
-|  | 2 |  |  |  |
+|  | 2 | Utiliser Flight::route |  |  |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
@@ -122,7 +122,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 | :---- | :---- | :---- | :---- |
-|  |  |  |  |
+| `[500]: GET /equipements/1` | Le type des `Named Parameters` | https://docs.flightphp.com/en/v3/learn/routing#named-parameters |  |
 
 ---
 

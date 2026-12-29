@@ -9,8 +9,9 @@ use DateTime;
 
 class PretController extends Controller
 {
-    public static function retour($id)
+    public static function retour(string $id)
     {
+        $id = (int) $id;
         $erreurs = Pret::rendre($id);
         if (count($erreurs) > 0) {
             return self::erreur($erreurs["code"], $erreurs["message"]);

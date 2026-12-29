@@ -2,12 +2,11 @@
 
 namespace App\Controllers;
 
-use App\Core\Controller;
 use App\Core\Request;
 use App\Models\Pret;
 use DateTime;
 
-class PretController extends Controller
+class PretController
 {
     public static function retour(string $id)
     {

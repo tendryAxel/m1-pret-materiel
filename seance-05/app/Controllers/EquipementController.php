@@ -2,13 +2,12 @@
 
 namespace App\Controllers;
 
-use App\Core\Controller;
-use App\Core\Request;
 use App\Models\Equipement;
 use App\Models\Pret;
 use Flight;
+use flight\Engine;
 
-class EquipementController extends Controller
+class EquipementController 
 {
     public static function liste()
     {

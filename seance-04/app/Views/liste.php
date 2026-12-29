@@ -1,6 +1,6 @@
 <form method="GET">
   <label for="q">Search</label>
-  <input id="q" name="q">
+  <input id="q" name="q" value=<?= $q ?>>
 </form>
 
 <h2>Équipements</h2>

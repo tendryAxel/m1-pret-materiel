@@ -11,9 +11,10 @@ class EquipementController extends Controller
 {
     public static function liste()
     {
-        $equipements = Equipement::tous(recherche: Request::get('q'));
+        $q = Request::get('q');
+        $equipements = Equipement::tous(recherche: $q);
 
-        return self::vue(RACINE_APP . "/Views/liste.php", ['equipements' => $equipements], "Liste de matériel");
+        return self::vue(RACINE_APP . "/Views/liste.php", ['equipements' => $equipements, 'q' => $q], "Liste de matériel");
     }
 
     public static function detail(int $id)

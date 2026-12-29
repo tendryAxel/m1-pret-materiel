@@ -37,7 +37,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 15:35 | 1 | <ul><li>Changer la méthode de connexion à la base de données</li><li>Créer des modèles</li></ul> |  |  |
 | 17:51 | 2 | Autoload fichier a partir de l'importation |  |  |
 | 10:49 | 3 | Créer Request, Router et Controller |  |  |
-|  | 4 | Créer des tests | La persistance n'est pas retirée si le code s'arrête en plein milieu de l'exécution | Remplacer l'utilisation de fichier par `:memory:` |
+| 13:06 | 4 | Créer des tests | La persistance n'est pas retirée si le code s'arrête en plein milieu de l'exécution | Remplacer l'utilisation de fichier par `:memory:` |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
 
@@ -65,6 +65,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
 > Réponse :
+> Les views ne sont pas impossibles à tester, car je ne peut pas verifier le contenue des pages
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 

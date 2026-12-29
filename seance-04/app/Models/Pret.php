@@ -27,21 +27,21 @@ class Pret
         return $result;
     }
 
-    public static function rendre(int $id): array
+    public static function rendre(int $equipement_id): array
     {
-        $pret = Equipement::trouver($id);
+        $pret = Equipement::trouver($equipement_id);
         if (!$pret) {
-            return ['code' => 404, 'message' => "Not found id: " . $id];
+            return ['code' => 404, 'message' => "Not found id: " . $equipement_id];
         }
 
         if ($pret['etat'] != "Prêté") {
-            return ['code' => 400, 'message' => "Equipement id: " . $id . " non Prêté"];
+            return ['code' => 400, 'message' => "Equipement id: " . $equipement_id . " non Prêté"];
         }
 
         $statement = Database::connecter()->prepare('UPDATE equipements SET etat = \'Disponible\' WHERE id = ?;');
-        $statement->execute([$id]);
+        $statement->execute([$equipement_id]);
         $statement = Database::connecter()->prepare('UPDATE prets SET date_retour_effective = date(\'now\') WHERE equipement_id = ?;');
-        $statement->execute([$id]);
+        $statement->execute([$equipement_id]);
         return [];
     }
 

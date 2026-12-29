@@ -2,6 +2,7 @@
 
 use App\Controllers\AccueilController;
 use App\Controllers\EquipementController;
+use App\Controllers\PretController;
 
 require RACINE_APP . '/autoload.php';
 
@@ -11,5 +12,5 @@ return [
     ['GET',  '#^/equipements/\d+$#',        [EquipementController::class, 'detail']],
     ['GET',  '#^/prets/nouveau$#',          'action_formulaire'],
     ['POST', '#^/prets/nouveau$#',          'action_enregistrer'],
-    ['POST', '#^/prets/\d+/retour$#',       'action_retour'],
+    ['POST', '#^/prets/\d+/retour$#',       [PretController::class, 'retour']],
 ];

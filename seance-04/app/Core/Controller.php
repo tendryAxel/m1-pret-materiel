@@ -13,7 +13,8 @@ class Controller
         include RACINE_APP . "/Views/layout.php";
     }
 
-    public static function erreur(int $code, string $message) {
+    public static function erreur(int $code, string $message)
+    {
         http_response_code($code);
         self::vue(
             RACINE_APP . "/Views/erreur.php",
@@ -23,6 +24,12 @@ class Controller
             ],
             "Erreur"
         );
+        exit();
+    }
+
+    protected static function rediriger(string $chemin)
+    {
+        header("Location: " . $chemin);
         exit();
     }
 }

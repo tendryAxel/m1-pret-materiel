@@ -3,8 +3,8 @@
   require_once __DIR__ . '/../config/config.php';
   require RACINE_APP . '/helpers.php';
 
-  use App\Core\Request;
-  use App\Core\Router;
+Flight::set('flight.views.path', RACINE_APP . '/Views');
 
-  $routeur = new Router(require __DIR__ . '/../config/routes.php');
-  $routeur->repartir(new Request());
+require __DIR__ . '/../config/routes.php';
+
+Flight::start();

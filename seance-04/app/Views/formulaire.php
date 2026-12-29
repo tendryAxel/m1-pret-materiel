@@ -20,17 +20,17 @@
   <div class="d-flex flex-column flex-md-row justify-content-around">
     <div class="d-flex flex-column w-100">
       <label for="date_sortie">Date de sortie</label>
-      <input type="datetime-local" id="date_sortie" name="date_sortie" required value=<?= $date_sortie ?? "" ?>>
+      <input type="datetime-local" id="date_sortie" name="date_sortie" required value="<?= $date_sortie ?? "" ?>">
     </div>
 
     <div class="d-flex flex-column w-100">
       <label for="date_retour">Retour prévu</label>
-      <input type="date" id="date_retour" name="date_retour" required value=<?= $date_retour ?? "" ?>>
+      <input type="date" id="date_retour" name="date_retour" required value="<?= $date_retour ?? "" ?>">
     </div>
   </div>
 
   <label for="remarques">Remarques</label>
-  <textarea id="remarques" name="remarques" rows="3" value=<?= $remarques ?? "" ?>></textarea>
+  <textarea id="remarques" name="remarques" rows="3"><?= $remarques ?? "" ?></textarea>
 
   <button type="submit" class="btn btn-primary">Enregistrer le prêt</button>
   <p class=<?= count($exceptions) === 0 ? "d-none" : "text-danger" ?>>Exception: <?= print_r($exceptions) ?></p>

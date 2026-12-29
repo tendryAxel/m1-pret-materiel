@@ -1,6 +1,6 @@
 <?php
+  require __DIR__ . '/../vendor/autoload.php';
   require_once __DIR__ . '/../config/config.php';
-  require RACINE_APP . '/autoload.php';
   require RACINE_APP . '/helpers.php';
 
   use App\Core\Request;

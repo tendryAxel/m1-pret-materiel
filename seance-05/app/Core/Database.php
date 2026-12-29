@@ -1,8 +1,6 @@
 <?php
 namespace App\Core;
 
-require RACINE_APP . '/autoload.php';
-
 use PDO;
 
 class Database

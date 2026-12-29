@@ -1,8 +1,6 @@
 <?php
 namespace App\Models;
 
-require RACINE_APP . '/autoload.php';
-
 use App\Core\Database;
 
 class Equipement

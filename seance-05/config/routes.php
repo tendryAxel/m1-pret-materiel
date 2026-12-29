@@ -4,8 +4,6 @@ use App\Controllers\AccueilController;
 use App\Controllers\EquipementController;
 use App\Controllers\PretController;
 
-require RACINE_APP . '/autoload.php';
-
 return [
     ['GET',  '#^/$#',                       [AccueilController::class, 'index']],
     ['GET',  '#^/equipements$#',            [EquipementController::class, 'liste']],

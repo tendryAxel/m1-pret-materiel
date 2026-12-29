@@ -2,8 +2,6 @@
 
 namespace App\Core;
 
-require RACINE_APP . '/autoload.php';
-
 class Router {
     public array $routes;
 

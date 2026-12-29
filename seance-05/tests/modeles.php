@@ -11,7 +11,7 @@ define('DB_FILE', ':memory:');
 define('LOG_FILE', TEST_FOLDER . '/tmp/acces.log');
 define('RACINE_APP', __DIR__ . '/../app');
 
-require_once __DIR__ . "/../app/autoload.php";
+require __DIR__ . '/../vendor/autoload.php';
 
 use App\Core\Database;
 use App\Models\Equipement;

@@ -60,16 +60,16 @@ class Pret
         }
 
         if (!str_contains($email, '@')) {
-            array_push($exceptions, 'Le nom doit être présent');
+            array_push($exceptions, "L'email doit être valide");
         }
 
         $fetched = Equipement::trouver($equipement);
-        if ($fetched === null) {
+        if ($fetched === null || $fetched == false) {
             array_push($exceptions, sprintf("equipement %s doesnt exist", $equipement));
         } else {
             $etat = $fetched["etat"];
             if ($etat != 'Disponible') {
-                array_push($exceptions, sprintf("equipement %s is %s", $equipement, $etat));
+                array_push($exceptions, sprintf("equipement %s est %s", $equipement, $etat));
             }
         }
 

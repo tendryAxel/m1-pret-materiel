@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU005826 |
 | **Nom et prénom** | RAKOTONIRINA Tendriniaina Axel |
 | **Date** | 28/12/2026 |
-| **Durée réelle** |  |
+| **Durée réelle** | 7h |
 | **Dépôt public** | https://github.com/tendryAxel/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
-| **Dernier commit** |  |
+| **Dernier commit** | getcomposer.org |
 | **Système et version de PHP** | Linux, PHP 8.5.14 |
 
 ---
@@ -176,4 +176,4 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 - [x] Journal placé dans `journal/seance-04/` du dépôt public  
 - [x] Captures dans `journal/seance-04/captures/`  
 - [x] Sources placées dans `seance-04/`, commits poussés  
-- [ ] Tag `seance-04` créé et poussé
+- [x] Tag `seance-04` créé et poussé

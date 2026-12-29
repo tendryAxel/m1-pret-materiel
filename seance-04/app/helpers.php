@@ -11,13 +11,8 @@ function e(?string $texte): string
     return htmlspecialchars($texte ?? '', ENT_QUOTES, 'UTF-8');
 }
 
-function classe_etat() {}
-function url() {}
-function rediriger() {}
-function erreur(int $code, string $message) {
-    
-}
-function ajouter_acces_log(string $date, string $méthode, string $chemin, int $code_reponse) {
+function ajouter_acces_log(string $date, string $méthode, string $chemin, int $code_reponse)
+{
     $txt = "Date: " . $date . " Method: " . $méthode . " Chemin: " . $chemin . " Code Reponse: " . $code_reponse . "\n";
     file_put_contents(constant("LOG_FILE"), $txt, FILE_APPEND);
 }

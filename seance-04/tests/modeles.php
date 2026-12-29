@@ -84,6 +84,16 @@ $email_invalide = Pret::valider([
 verifier_egal(count($email_invalide), 1, "Email sans @ : une seule erreur");
 verifier(in_array("L'email doit être valide", $email_invalide), "Email sans @ : bon message");
 
+$pret_plus_de_14_jours = Pret::valider([
+    "name" => "Rakoto",
+    "email" => "rakoto@example.com",
+    "equipement" => 1,
+    "date_sortie" => new DateTime("2026-12-01"),
+    "date_retour" => new DateTime("2026-12-20"),
+]);
+verifier_egal(count($pret_plus_de_14_jours), 1, "Durée de prêt trop longue");
+verifier(in_array("Un prêt ne peut pas dépasser 14 jours, celui-ci fait 19", $pret_plus_de_14_jours), "Durée de prêt trop longue : bon message");
+
 $equipement_prete = Pret::valider([
     "name" => "Rakoto",
     "email" => "rakoto@example.com",

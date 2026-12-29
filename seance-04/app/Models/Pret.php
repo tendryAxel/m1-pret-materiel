@@ -8,13 +8,7 @@ use DateTime;
 
 class Pret
 {
-    private static function trouver(int $id): array|false
-    {
-        $stmt = Database::connecter()->prepare('SELECT * FROM prets WHERE id = ?');
-        $stmt->execute([$id]);
-        $result = $stmt->fetch();
-        return $result ? $result : false;
-    }
+    public const int MAXIMUM_PRET_DURATION = 14;
 
     public static function deEquipement(int $equipement_id): array
     {
@@ -84,6 +78,11 @@ class Pret
         if ($date_sortie instanceof DateTime && $date_retour instanceof DateTime) {
             if ($date_retour <= $date_sortie) {
                 array_push($exceptions, 'La date de retour doit être antérieur a la date de sortie');
+            }
+
+            $jours_diff = $date_sortie->diff($date_retour)->days;
+            if ($jours_diff > self::MAXIMUM_PRET_DURATION) {
+                array_push($exceptions, 'Un prêt ne peut pas dépasser 14 jours, celui-ci fait '.$jours_diff);
             }
         }
 

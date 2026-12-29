@@ -4,10 +4,13 @@ namespace App\Models;
 require RACINE_APP . '/autoload.php';
 
 use App\Core\Database;
+use App\Core\Request;
+use DateTime;
 
 class Pret
 {
-    private static function trouver(int $id): array|false {
+    private static function trouver(int $id): array|false
+    {
         $stmt = Database::connecter()->prepare('SELECT * FROM prets WHERE id = ?');
         $stmt->execute([$id]);
         $result = $stmt->fetch();
@@ -29,11 +32,11 @@ class Pret
     {
         $pret = Equipement::trouver($id);
         if (!$pret) {
-            return ['code' => 404, 'message' => "Not found id: ".$id];
+            return ['code' => 404, 'message' => "Not found id: " . $id];
         }
 
         if ($pret['etat'] != "Prêté") {
-            return ['code' => 400, 'message' => "Equipement id: ".$id . " non Prêté"];
+            return ['code' => 400, 'message' => "Equipement id: " . $id . " non Prêté"];
         }
 
         $statement = Database::connecter()->prepare('UPDATE equipements SET etat = \'Disponible\' WHERE id = ?;');
@@ -43,10 +46,56 @@ class Pret
         return [];
     }
 
-    public static function valider($valeurs): array
+    public static function valider(array $valeurs): array
     {
+        $name = $valeurs["name"];
+        $email = $valeurs["email"];
+        $equipement = $valeurs["equipement"];
+        $date_sortie = $valeurs["date_sortie"];
+        $date_retour = $valeurs["date_retour"];
+
+        $exceptions = [];
+
+        if ($name == '' && $name == false) {
+            array_push($exceptions, 'Le nom doit être présent');
+        }
+
+        if (!str_contains($email, '@')) {
+            array_push($exceptions, 'Le nom doit être présent');
+        }
+
+        $fetched = Equipement::trouver($equipement);
+        if ($fetched === null) {
+            array_push($exceptions, sprintf("equipement %s doesnt exist", $equipement));
+        } else {
+            $etat = $fetched["etat"];
+            if ($etat != 'Disponible') {
+                array_push($exceptions, sprintf("equipement %s is %s", $equipement, $etat));
+            }
+        }
+
+        if ($date_sortie == '') {
+            array_push($exceptions, 'La date_sortie doit être présente');
+        }
+
+        if ($date_retour == '') {
+            array_push($exceptions, 'La date_retour doit être présente');
+        }
+
+        if ($date_sortie instanceof DateTime && $date_retour instanceof DateTime) {
+            if ($date_retour <= $date_sortie) {
+                array_push($exceptions, 'La date de retour doit être antérieur a la date de sortie');
+            }
+        }
+
+        return $exceptions;
     }
     public static function enregistrer($valeurs)
     {
+        $statement = Database::connecter()->prepare('INSERT INTO prets (equipement_id, emprunteur, email, date_sortie, date_retour_prevue, remarques) VALUES (?, ?, ?, ?, ?, ?);');
+        $statement->execute([$valeurs["equipement"], $valeurs["name"], $valeurs["email"], $valeurs["date_sortie"], $valeurs["date_retour"], $valeurs["remarques"]]);
+        $statement = Database::connecter()->prepare('UPDATE equipements SET etat = \'Prêté\' WHERE id = ?;');
+        $statement->execute([$valeurs["equipement"]]);
+
     }
 }

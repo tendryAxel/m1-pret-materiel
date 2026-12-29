@@ -6,7 +6,8 @@ class Request
     public string $methode;
     public string $chemin;
 
-    public function __construct() {
+    public function __construct()
+    {
         $this->methode = $_SERVER['REQUEST_METHOD'];
         $this->chemin = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/';
         $this->chemin = $this->chemin === '/' ? '/' : rtrim($this->chemin, '/');
@@ -34,5 +35,21 @@ class Request
         $value = htmlspecialchars($value);
 
         return $value;
+    }
+
+    public static function query_params(string $key): string|null
+    {
+        if (!array_key_exists('QUERY_STRING', $_SERVER)) {
+            return null;
+        }
+
+        $query_string = $_SERVER['QUERY_STRING'];
+        parse_str($query_string, $query_params);
+
+        if (!array_key_exists($key, $query_params)) {
+            return null;
+        }
+
+        return $query_params['equipement'];
     }
 }

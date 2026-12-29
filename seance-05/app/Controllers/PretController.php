@@ -2,9 +2,9 @@
 
 namespace App\Controllers;
 
-use App\Core\Request;
 use App\Models\Pret;
 use DateTime;
+use Flight;
 
 class PretController
 {
@@ -32,7 +32,7 @@ class PretController
         ?DateTime $date_retour = null,
         ?string $remarques = null
     ) {
-        $equipement_params = Request::query_params('equipement');
+        $equipement_params = Flight::request()->data->equipement;
 
         if ($equipement_params !== null) {
             $equipement = $equipement_params;
@@ -58,12 +58,12 @@ class PretController
     public static function enregistrer()
     {
         $valeurs = [
-            "name" => Request::post('name'),
-            "email" => Request::post('email'),
-            "equipement" => Request::post('equipement'),
-            "date_sortie" => new DateTime(Request::post('date_sortie')),
-            "date_retour" => new DateTime(Request::post('date_retour')),
-            "remarques" => Request::post('remarques'),
+            "name" => Flight::request()->data->name,
+            "email" => Flight::request()->data->email,
+            "equipement" => Flight::request()->data->equipement,
+            "date_sortie" => new DateTime(Flight::request()->data->date_sortie),
+            "date_retour" => new DateTime(Flight::request()->data->date_retour),
+            "remarques" => Flight::request()->data->remarques,
         ];
 
         $exceptions = Pret::valider($valeurs);

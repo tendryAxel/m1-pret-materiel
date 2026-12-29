@@ -43,17 +43,20 @@ function verifier_egal($resultat, $attendu, string $message): void
     verifier($resultat == $attendu, "Soit égal - ".$message);
 }
 
-
+// Equipement::tous
 verifier_egal(count(Equipement::tous()), 4, "Le nombre d'équipements par défaut et 4");
 
+// Equipement::trouver
 $equipement_1 = Equipement::trouver(1);
 verifier_non_null($equipement_1, "La recherche de l'équipement avec l'ID 1");
 verifier_egal($equipement_1["reference"], 'VP-001', "La reference entrer et stocker");
 verifier_egal($equipement_1["designation"], 'Vidéoprojecteur', "La designation entrer et stocker");
 verifier_egal($equipement_1["etat"], 'Disponible', "L'etat' entrer et stocker");
 
+// Equipement::disponibles
 verifier_egal(count(Equipement::disponibles()), 2, "Le nombre d'équipements disponible par défaut et 2");
 
+// Pret::valider
 $succes = Pret::valider([
     "name"        => "Rakoto",
     "email"       => "rakoto@example.com",

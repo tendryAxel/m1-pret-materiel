@@ -1,10 +1,12 @@
 <?php
 namespace App\Controllers;
 
+use Flight;
+
 class AccueilController
 {
     public static function index()
     {
-        return self::vue(RACINE_APP . "/Views/accueil.php", [], "accueil");
+        return afficher(RACINE_APP . "/Views/accueil.php", [], "accueil");
     }
 }

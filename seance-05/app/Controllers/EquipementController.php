@@ -14,7 +14,7 @@ class EquipementController
         $recherche = trim((string) (Flight::request()->query->q ?? ''));
         $equipements = Equipement::tous(recherche: $recherche);
 
-        return self::vue(RACINE_APP . "/Views/liste.php", ['equipements' => $equipements, 'q' => $recherche], "Liste de matériel");
+        return afficher(RACINE_APP . "/Views/liste.php", ['equipements' => $equipements, 'q' => $recherche], "Liste de matériel");
     }
 
     public static function jsonList(){
@@ -39,7 +39,7 @@ class EquipementController
 
         $prets = Pret::deEquipement($id);
 
-        self::vue(
+        afficher(
             RACINE_APP . "/Views/detail.php",
             [
                 'prets' => $prets,

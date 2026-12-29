@@ -40,7 +40,7 @@ class PretController
 
         $equipements = Pret::disponible($equipement);
 
-        return self::vue(
+        return afficher(
             RACINE_APP . "/Views/formulaire.php",
             [
                 "equipements" => $equipements,

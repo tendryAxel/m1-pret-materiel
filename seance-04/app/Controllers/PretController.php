@@ -44,7 +44,7 @@ class PretController extends Controller
         }
 
         return self::vue(
-            __DIR__ . "/../templates/formulaire.php",
+            RACINE_APP . "/Views/formulaire.php",
             [
                 "equipements" => $equipements,
                 "exceptions" => $exceptions,

@@ -52,8 +52,8 @@ class PretController extends Controller
                 "name" => $name,
                 "email" => $email,
                 "equipement" => $equipement,
-                "date_sortie" => $date_sortie->format("Y-m-d\TH:i"),
-                "date_retour" => $date_retour->format("Y-m-d")
+                "date_sortie" => $date_sortie?->format(DATETIME_TO_DATETIME_LOCAL_FORMAT),
+                "date_retour" => $date_retour?->format(DATETIME_TO_DATE_FORMAT)
             ],
             "Prêt de matériel"
         );

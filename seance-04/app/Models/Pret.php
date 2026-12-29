@@ -4,7 +4,6 @@ namespace App\Models;
 require RACINE_APP . '/autoload.php';
 
 use App\Core\Database;
-use App\Core\Request;
 use DateTime;
 
 class Pret
@@ -93,7 +92,14 @@ class Pret
     public static function enregistrer($valeurs)
     {
         $statement = Database::connecter()->prepare('INSERT INTO prets (equipement_id, emprunteur, email, date_sortie, date_retour_prevue, remarques) VALUES (?, ?, ?, ?, ?, ?);');
-        $statement->execute([$valeurs["equipement"], $valeurs["name"], $valeurs["email"], $valeurs["date_sortie"], $valeurs["date_retour"], $valeurs["remarques"]]);
+        $statement->execute([
+            $valeurs["equipement"],
+            $valeurs["name"],
+            $valeurs["email"],
+            $valeurs["date_sortie"]->format(DATETIME_TO_DATETIME_LOCAL_FORMAT),
+            $valeurs["date_retour"]->format(DATETIME_TO_DATETIME_LOCAL_FORMAT),
+            $valeurs["remarques"]
+        ]);
         $statement = Database::connecter()->prepare('UPDATE equipements SET etat = \'Prêté\' WHERE id = ?;');
         $statement->execute([$valeurs["equipement"]]);
 

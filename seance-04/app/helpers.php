@@ -21,3 +21,6 @@ function ajouter_acces_log(string $date, string $méthode, string $chemin, int $
     $txt = "Date: " . $date . " Method: " . $méthode . " Chemin: " . $chemin . " Code Reponse: " . $code_reponse . "\n";
     file_put_contents(constant("LOG_FILE"), $txt, FILE_APPEND);
 }
+
+const DATETIME_TO_DATETIME_LOCAL_FORMAT = "Y-m-d\TH:i";
+const DATETIME_TO_DATE_FORMAT = "Y-m-d";

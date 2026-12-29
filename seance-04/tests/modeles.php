@@ -3,20 +3,15 @@
 namespace App\Core;
 
 const TEST_FOLDER = __DIR__;
-const DB_FILE = TEST_FOLDER . "/tmp/pret.sqlite";
+const DB_FILE = ":memory:";
 const LOG_FILE = TEST_FOLDER . "/tmp/acces.log";
 const RACINE_APP = __DIR__ . "/../app";
 
 namespace Test;
-use const App\Core\DB_FILE;
 
 require_once __DIR__ . "/../app/autoload.php";
 
 use App\Core\Database;
-
-if (!is_dir(dirname(DB_FILE))) {
-    mkdir(dirname(DB_FILE), 0777, true);
-}
 
 $pdo = Database::connecter();
 $pdo->exec(file_get_contents(__DIR__ . '/../schema.sql'));

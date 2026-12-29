@@ -82,7 +82,7 @@ class Pret
 
             $jours_diff = $date_sortie->diff($date_retour)->days;
             if ($jours_diff > self::MAXIMUM_PRET_DURATION) {
-                array_push($exceptions, 'Un prêt ne peut pas dépasser 14 jours, celui-ci fait '.$jours_diff);
+                array_push($exceptions, 'Un prêt ne peut pas dépasser 14 jours, celui-ci fait ' . $jours_diff);
             }
         }
 
@@ -102,5 +102,15 @@ class Pret
         $statement = Database::connecter()->prepare('UPDATE equipements SET etat = \'Prêté\' WHERE id = ?;');
         $statement->execute([$valeurs["equipement"]]);
 
+    }
+
+    public static function disponible(?int $equipement_id)
+    {
+        if ($equipement_id === null) {
+            return Database::connecter()->query('SELECT * FROM equipements WHERE etat = \'Disponible\';')->fetchAll();
+        }
+        $stmt = Database::connecter()->prepare('SELECT * FROM equipements WHERE etat = \'Disponible\' AND id = ?');
+        $stmt->execute([$equipement_id]);
+        return $stmt->fetchAll();
     }
 }

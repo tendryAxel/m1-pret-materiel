@@ -3,7 +3,6 @@
 namespace App\Controllers;
 
 use App\Core\Controller;
-use App\Core\Database;
 use App\Core\Request;
 use App\Models\Pret;
 use DateTime;
@@ -36,12 +35,10 @@ class PretController extends Controller
         $equipement_params = Request::query_params('equipement');
 
         if ($equipement_params !== null) {
-            $statement = Database::connecter()->prepare('SELECT * FROM equipements WHERE etat = \'Disponible\' AND id = ?;');
-            $statement->execute([$equipement_params]);
-            $equipements = $statement->fetchAll();
-        } else {
-            $equipements = Database::connecter()->query('SELECT * FROM equipements WHERE etat = \'Disponible\';')->fetchAll();
+            $equipement = $equipement_params;
         }
+
+        $equipements = Pret::disponible($equipement);
 
         return self::vue(
             RACINE_APP . "/Views/formulaire.php",
@@ -51,7 +48,6 @@ class PretController extends Controller
                 "remarques" => $remarques,
                 "name" => $name,
                 "email" => $email,
-                "equipement" => $equipement,
                 "date_sortie" => $date_sortie?->format(DATETIME_TO_DATETIME_LOCAL_FORMAT),
                 "date_retour" => $date_retour?->format(DATETIME_TO_DATE_FORMAT)
             ],

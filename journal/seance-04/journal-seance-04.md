@@ -38,7 +38,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 17:51 | 2 | Autoload fichier a partir de l'importation |  |  |
 | 10:49 | 3 | Créer Request, Router et Controller |  |  |
 | 13:06 | 4 | Créer des tests | La persistance n'est pas retirée si le code s'arrête en plein milieu de l'exécution | Remplacer l'utilisation de fichier par `:memory:` |
-|  | 5 | Ajouter une verification pour éviter les 14 jours d'un prêt |  |  |
+| 13:45 | 5 | Ajouter une verification pour éviter les 14 jours d'un prêt |  |  |
 |  | 6 |  |  |  |
 
 ### Questions posées par le TP

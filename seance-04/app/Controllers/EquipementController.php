@@ -28,7 +28,7 @@ class EquipementController extends Controller
         $designation = $equipement['designation'];
         $etat = $equipement['etat'];
 
-        $prets = Pret::trouver_par_equipement_id($id);
+        $prets = Pret::deEquipement($id);
 
         self::vue(
             RACINE_APP . "/Views/detail.php",

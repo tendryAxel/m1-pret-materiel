@@ -80,50 +80,31 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 | :---- | :---- | :---- |
-| `GET /` |  |  |
-| `GET /equipements/2` |  |  |
-| `GET /equipements/abc` |  |  |
-| `GET /equipements/999` |  |  |
-| `POST /prets/nouveau` avec des données invalides |  |  |
-| `POST /prets/nouveau` avec des données valides (code de redirection) |  |  |
-| `GET /prets/3/retour` (route déclarée en POST seulement) |  |  |
-| `php tests/modeles.php` |  |  |
+| `GET /` | 200 | Oui |
+| `GET /equipements/2` | 200 | Oui |
+| `GET /equipements/abc` | 404 Page notFount | Oui |
+| `GET /equipements/999` | 404 Id notFount | Oui |
+| `POST /prets/nouveau` avec des données invalides | 200 | Non |
+| `POST /prets/nouveau` avec des données valides (code de redirection) | 303 |  |
+| `GET /prets/3/retour` (route déclarée en POST seulement) | 405 | Oui |
+| `php tests/modeles.php` | OK | Oui |
 
 ---
 
 ## 4\. Expérience de la partie 5 : lire le code de Flight
 
-- **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** :  
+- **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** :
+> Route.php - ligne 167
 - **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** :  
+> Code: 405, de Engine.php - ligne 702
 - **Code de redirection par défaut de Flight, comparé à celui de la séance 4** :
+> 303
 
 ---
 
 ## 5\. Journal IA
 
-Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
-
-### Échange n° 1
-
-- **Partie / niveau** :  
-- **Essai seul avant le prompt (durée, résultat)** :  
-- **Prompt envoyé** :  
-- **Réponse retenue (résumé)** :  
-- **Réponse rejetée ou modifiée, avec la raison** :  
-- **Vérification effectuée (documentation, test, relecture du code)** :  
-- **Apprentissage (une phrase, avec vos mots)** :
-
-### Échange n° 2
-
-- **Partie / niveau** :  
-- **Essai seul avant le prompt (durée, résultat)** :  
-- **Prompt envoyé** :  
-- **Réponse retenue (résumé)** :  
-- **Réponse rejetée ou modifiée, avec la raison** :  
-- **Vérification effectuée (documentation, test, relecture du code)** :  
-- **Apprentissage (une phrase, avec vos mots)** :
-
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+aucun usage
 
 ---
 

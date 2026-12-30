@@ -15,7 +15,7 @@ class PretController
         if (count($erreurs) > 0) {
             erreur($erreurs["code"], $erreurs["message"]);
         }
-        return self::rediriger("/equipements");
+        Flight::redirect("/equipements");
     }
 
     public static function formulaire()
@@ -81,6 +81,6 @@ class PretController
         }
 
         Pret::enregistrer($valeurs);
-        self::rediriger("/equipements");
+        Flight::redirect("/equipements");
     }
 }

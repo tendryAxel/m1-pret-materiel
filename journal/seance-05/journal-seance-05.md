@@ -38,8 +38,8 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | :---- | :---- | :---- | :---- | :---- |
 | 16:48 | 1 | Remplacer autoload.php en vendor psr-4 |  |  |
 | 18:41 | 2 | Utiliser Flight::route | Les controlleurs ne fonctionnent pas |  |
-|  | 3 |  |  |  |
-|  | 4 |  |  |  |
+| 08:03 | 3 | Utiliser Flight pour le rendu, les erreurs et les redirection |  |  |
+| 08:29 | 4 | Remplir le tableau |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
 
@@ -58,7 +58,16 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
-> Réponse :
+| Fonction | Séance 4 (code écrit par vous) | Séance 5 (Flight) | Lignes de code supprimées (estimation) |
+| :---- | :---- | :---- | :---- |
+| Lecture de la méthode et du chemin | `$_SERVER['REQUEST_URI']` et `parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH)` | `Flight::request()` | 10 |
+| Correspondance des routes | [method, regexp, [Controller::class, 'function']] | Flight::route(method + url, [Controller::class, 'function']) | 50 |
+| Paramètres d'URL | Request::query_params(key) | trim((string) (Flight::request()->query->key ?? '')) | 10 |
+| Lecture de GET et POST | `Request::get(key)` et `Request::post(key)` | Flight::request()->data | 20 |
+| Rendu des vues | Controller::vue | 2 Flight::render | 5 |
+| Réponses 404 et 405 | `Controller::erreur(404)` and `Controller::erreur(405)` | Flight::map | 10 |
+| Redirection | Controller::rediriger | Flight::redirect | 2 |
+| Chargement des classes | autoload.php | vendor PSR-4 | 10 |
 
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 

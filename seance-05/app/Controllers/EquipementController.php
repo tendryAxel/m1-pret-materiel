@@ -4,7 +4,6 @@ namespace App\Controllers;
 
 use App\Models\Equipement;
 use App\Models\Pret;
-use Exception;
 use Flight;
 
 class EquipementController 

@@ -4,7 +4,6 @@ namespace App\Controllers;
 
 use App\Models\Pret;
 use DateTime;
-use Exception;
 use Flight;
 
 class PretController

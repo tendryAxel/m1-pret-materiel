@@ -22,12 +22,8 @@ const DATETIME_TO_DATE_FORMAT = "Y-m-d";
 
 function afficher(string $gabarit, array $donnees, string $titre)
 {
-    ob_start();
-    require $gabarit;
-    $contenu = ob_get_clean();
-
-    $donnees["contenu"] = $contenu;
     $donnees["titre"] = $titre;
+    Flight::render($gabarit, $donnees, "contenu");
     Flight::render(RACINE_APP . "/Views/layout.php", $donnees);
 }
 
@@ -36,11 +32,9 @@ function erreur(int $code, string $message)
     Flight::response()->clear();
     Flight::response()->status($code);
 
-    Flight::render("erreur", [
+    afficher("erreur", [
         'code' => $code,
         'message' => $message,
-    ], 'content');
-
-    Flight::render('layout', ['titre' => 'Error']);
+    ], 'Error');
     exit();
 }

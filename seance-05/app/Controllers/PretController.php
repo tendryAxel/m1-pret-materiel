@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Models\Pret;
 use DateTime;
+use Exception;
 use Flight;
 
 class PretController
@@ -13,7 +14,7 @@ class PretController
         $id = (int) $id;
         $erreurs = Pret::rendre($id);
         if (count($erreurs) > 0) {
-            return self::erreur($erreurs["code"], $erreurs["message"]);
+            throw new Exception($erreurs["code"] . $erreurs["message"]);
         }
         return self::rediriger("/equipements");
     }

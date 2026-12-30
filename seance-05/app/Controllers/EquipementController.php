@@ -4,8 +4,8 @@ namespace App\Controllers;
 
 use App\Models\Equipement;
 use App\Models\Pret;
+use Exception;
 use Flight;
-use flight\Engine;
 
 class EquipementController 
 {
@@ -30,7 +30,7 @@ class EquipementController
         $equipement = Equipement::trouver($id);
 
         if ($equipement === false) {
-            self::erreur(404, "Equipement avec id ". $id ." Notfound");
+            throw new Exception("404" . " Equipement avec id ". $id ." Notfound");
         }
 
         $reference = $equipement['reference'];

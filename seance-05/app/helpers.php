@@ -20,7 +20,8 @@ function ajouter_acces_log(string $date, string $méthode, string $chemin, int $
 const DATETIME_TO_DATETIME_LOCAL_FORMAT = "Y-m-d\TH:i";
 const DATETIME_TO_DATE_FORMAT = "Y-m-d";
 
-function afficher(string $gabarit, array $donnees, string $titre) {
+function afficher(string $gabarit, array $donnees, string $titre)
+{
     ob_start();
     require $gabarit;
     $contenu = ob_get_clean();

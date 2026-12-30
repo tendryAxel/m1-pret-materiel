@@ -71,7 +71,7 @@ For more examples and ideas, visit:
 
 > Réponse :
 > - Retire automatiquement le containeur et les volumes qui lui sont reliés quand on l'arrête'
-> - `php -v` permet d'obtenir la version de php
+> - `-v` permet de relier un volume de ma machine à un dossier dans docker
 > - La version dans Docker peut être différente de celle de ma machine car il s'agit ici de la version de PHP dans un conteneur qui n'a rien à voir avec celui de ma machine
 
 **Partie 2 : pourquoi copier `composer.json` et `composer.lock` avant le reste du code ? Que se passe-t-il à la deuxième construction sans modification ? Pourquoi Apache sert-il `public/` et pas la racine du projet ?**

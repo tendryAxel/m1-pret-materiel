@@ -58,7 +58,7 @@ For more examples and ideas, visit:
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
-|  | 1 |  |  |  |
+| 14:33 | 1 | Lancer la commande |  |  |
 |  | 2 |  |  |  |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
@@ -70,6 +70,9 @@ For more examples and ideas, visit:
 **Partie 1 : que signifie l'option `--rm` ? Que fait l'option `-v` ? Pourquoi la version de PHP du conteneur peut-elle différer de celle de votre machine sans que cela pose problème ?**
 
 > Réponse :
+> - Retire automatiquement le containeur et les volumes qui lui sont reliés quand on l'arrête'
+> - `php -v` permet d'obtenir la version de php
+> - La version dans Docker peut être différente de celle de ma machine car il s'agit ici de la version de PHP dans un conteneur qui n'a rien à voir avec celui de ma machine
 
 **Partie 2 : pourquoi copier `composer.json` et `composer.lock` avant le reste du code ? Que se passe-t-il à la deuxième construction sans modification ? Pourquoi Apache sert-il `public/` et pas la racine du projet ?**
 

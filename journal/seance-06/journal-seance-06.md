@@ -60,8 +60,8 @@ For more examples and ideas, visit:
 | :---- | :---- | :---- | :---- | :---- |
 | 14:33 | 1 | Lancer la commande |  |  |
 | 15:14 | 2 | Completer Dockerfile | Comprendre le fonctionnement de apache | Lire les documentations et exemples |
-|  | 3 | Ecrire docker-compose.yaml |  |  |
-|  | 4 |  |  |  |
+| 16:04 | 3 | Ecrire docker-compose.yaml |  |  |
+| 16:06 | 4 | Lancer des commandes |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
 
@@ -90,6 +90,8 @@ For more examples and ideas, visit:
 **Partie 4 : où Docker stocke-t-il le volume sur votre machine (`docker volume inspect`) ? Quelles données de votre application méritent-elles un volume ?**
 
 > Réponse :
+> - il se trouve `/var/lib/docker/volumes/seance-06_donnees/_data`
+> - les données persistées méritent un volume
 
 **Partie 5 : que se passerait-il à chaque modification de code si `COPY composer...` et `RUN composer install` venaient après `COPY . .` ?**
 

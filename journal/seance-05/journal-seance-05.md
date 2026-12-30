@@ -131,16 +131,24 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 ## 8\. Auto-évaluation finale (sans IA, de mémoire)
 
 **1\. Apport de Composer à un projet PHP**
+> librairies et reproductibilité
 
 **2\. Pourquoi versionner `composer.lock` mais pas `vendor/` ?**
+> `composer.lock` permet de reproduire `vendor/` sur les autres machines
 
 **3\. Comment Flight associe-t-il une route à une méthode de contrôleur ?**
+> `Flight::route`
 
 **4\. Un comportement de Flight qui a différé de votre routeur de la séance 4**
+> `Flight::render` permet de gerer plus facilement les views
 
 **5\. Deux éléments que Flight ne fournit pas et que l'application doit toujours écrire**
+> - les templates html
+> - SQL
 
 **6\. Une raison d'utiliser un micro-framework et une raison de s'en passer**
+> - il faut l'utiliser pour simplifier la création d'une nouvelle application
+> - mais il faut s'en passer si on a besoin de comportement spécifique, comme du Web socket dans ce cas
 
 ---
 

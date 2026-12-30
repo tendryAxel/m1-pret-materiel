@@ -1,5 +1,7 @@
 services:
   app:
     build: .
+    environment:
+      - DB_FILE=${DB_FILE:-/var/www/html/data/pret.sqlite}
     ports:
       - "8080:80"

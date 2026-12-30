@@ -62,7 +62,7 @@ For more examples and ideas, visit:
 | 15:14 | 2 | Completer Dockerfile | Comprendre le fonctionnement de apache | Lire les documentations et exemples |
 | 16:04 | 3 | Ecrire docker-compose.yaml |  |  |
 | 16:06 | 4 | Lancer des commandes |  |  |
-|  | 5 |  |  |  |
+| 16:09 | 5 | Déduction par les anciennes utilisations de Docker |  |  |
 |  | 6 |  |  |  |
 
 ### Questions posées par le TP
@@ -96,6 +96,7 @@ For more examples and ideas, visit:
 **Partie 5 : que se passerait-il à chaque modification de code si `COPY composer...` et `RUN composer install` venaient après `COPY . .` ?**
 
 > Réponse :
+> L'installation des dépendances serait refaite à chaque modification du code source
 
 ---
 

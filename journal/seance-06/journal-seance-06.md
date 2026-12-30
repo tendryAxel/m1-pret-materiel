@@ -63,7 +63,7 @@ For more examples and ideas, visit:
 | 16:04 | 3 | Ecrire docker-compose.yaml |  |  |
 | 16:06 | 4 | Lancer des commandes |  |  |
 | 16:09 | 5 | Déduction par les anciennes utilisations de Docker |  |  |
-|  | 6 |  |  |  |
+| 16:23 | 6 | Ajouter un healthcheck |  |  |
 
 ### Questions posées par le TP
 
@@ -180,9 +180,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7\. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :  
-- **Démarche suivie** :  
+- **Défi choisi** (A, B, C ou D) : B 
+- **Démarche suivie** : Ajouter un healthcheck
 - **Résultat** (captures dans `journal/seance-06/captures/`) :  
+![alt text](captures/image.png)
 - **Limites constatées** :
 
 ---

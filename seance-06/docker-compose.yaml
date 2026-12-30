@@ -7,6 +7,12 @@ services:
       - "8080:80"
     volumes:
       - donnees:/var/www/html/data
+    healthcheck:
+      test: ["CMD", "curl", "http://localhost:80"]
+      interval: 10s
+      timeout: 30s
+      retries: 5
+      start_period: 5s
 
 volumes:
   donnees:

@@ -191,16 +191,23 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 ## 8\. Auto-évaluation finale (sans IA, de mémoire)
 
 **1\. Différence entre une image et un conteneur**
+> Image est la représentation d'un système, le conteneur est son exécution
 
 **2\. Rôle d'un volume et exemple de donnée à y placer**
+> Le volume permet de persister les données, il est recommandé d'y placer les bases de données
 
 **3\. Pourquoi l'ordre des instructions d'un `Dockerfile` influence-t-il la durée de construction ?**
+> Parce que le système de cache des couches suit l'ordre d'exécution des commandes
 
 **4\. Pourquoi lire la configuration dans les variables d'environnement ?**
+> Pour definir le chemin de la base de données a partir du docker-compose et non dans l'application
 
 **5\. À quoi sert un fichier `.dockerignore` ?**
+> Pour éviter certains fichiers dans le conteneur final
 
 **6\. Un avantage et une limite de Docker pour un projet d'étudiant**
+> - Il permet de reproduire plus facilement le comportement d'une application
+> - Difficile a mettre en place pour certains étudiants
 
 ---
 

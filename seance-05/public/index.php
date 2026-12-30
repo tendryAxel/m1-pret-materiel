@@ -7,16 +7,12 @@ Flight::set('flight.views.path', RACINE_APP . '/Views');
 
 require __DIR__ . '/../config/routes.php';
 
+Flight::map('notFound', function () {
+  erreur(404, 'Je ne trouve pas cette page');
+});
+
 Flight::map('error', function (Throwable $error) {
-  Flight::response()->clear();
-  Flight::response()->status(500);
-
-  Flight::render('layout', ['titre' => 'Error', 'contenu' => $error->getMessage()]);
-
-  Flight::render("erreur", [
-    'code' => '500',
-    'message' => 'Something went wrong. Please try again later.',
-  ], 'content');
+  erreur(500, $error->getMessage());
 });
 
 Flight::start();

@@ -14,7 +14,7 @@ class PretController
         $id = (int) $id;
         $erreurs = Pret::rendre($id);
         if (count($erreurs) > 0) {
-            throw new Exception($erreurs["code"] . $erreurs["message"]);
+            erreur($erreurs["code"], $erreurs["message"]);
         }
         return self::rediriger("/equipements");
     }

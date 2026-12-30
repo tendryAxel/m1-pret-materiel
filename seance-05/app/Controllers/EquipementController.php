@@ -30,7 +30,7 @@ class EquipementController
         $equipement = Equipement::trouver($id);
 
         if ($equipement === false) {
-            throw new Exception("404" . " Equipement avec id ". $id ." Notfound");
+            erreur(404, " Equipement avec id ". $id ." Notfound");
         }
 
         $reference = $equipement['reference'];

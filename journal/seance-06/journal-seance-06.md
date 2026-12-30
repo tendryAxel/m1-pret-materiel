@@ -59,7 +59,7 @@ For more examples and ideas, visit:
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
 | 14:33 | 1 | Lancer la commande |  |  |
-|  | 2 |  |  |  |
+| 15:14 | 2 | Completer Dockerfile | Comprendre le fonctionnement de apache | Lire les documentations et exemples |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
@@ -77,6 +77,9 @@ For more examples and ideas, visit:
 **Partie 2 : pourquoi copier `composer.json` et `composer.lock` avant le reste du code ? Que se passe-t-il à la deuxième construction sans modification ? Pourquoi Apache sert-il `public/` et pas la racine du projet ?**
 
 > Réponse :
+> - pour eviter de reconstruire cette couche si l'application change son contenu
+> - les couches seront déjà en cache
+> - pour éviter les failles de sécurité
 
 **Partie 3 : pourquoi la configuration vient-elle de l'environnement plutôt que du code ? Quelle différence entre `docker compose down` et `docker compose down -v` ?**
 

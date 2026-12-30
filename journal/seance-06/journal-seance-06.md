@@ -117,37 +117,54 @@ For more examples and ideas, visit:
 ## 4\. Expériences A et B (parties 4 et 5\)
 
 - **Expérience A : résultat avec volume, avec `down -v`, sans volume** :  
-- **Expérience B : durée de la 2e construction sans modification** :  
-- **Expérience B : couches recalculées après modification d'une vue, puis de `composer.json`** :  
-- **Expérience B : taille de l'image et couche la plus lourde** :
+```bash
+▶️ docker volume inspect seance-06_donnees
+[
+    {
+        "CreatedAt": "2026-12-30T15:52:21+03:00",
+        "Driver": "local",
+        "Labels": {
+            "com.docker.compose.config-hash": "aeec088c9ae899ace265c4bea5ab064bd630a7a276d96922be97c0b30d83edd2",
+            "com.docker.compose.project": "seance-06",
+            "com.docker.compose.version": "5.7.1",
+            "com.docker.compose.volume": "donnees"
+        },
+        "Mountpoint": "/var/lib/docker/volumes/seance-06_donnees/_data",
+        "Name": "seance-06_donnees",
+        "Options": null,
+        "Scope": "local"
+    }
+]
 
+▶️docker compose down -v
+[+] down 3/3
+ ✔ Container seance-06-web-1 Removed                                                                                                                                                     1.3s
+ ✔ Volume seance-06_donnees  Removed                                                                                                                                                     0.0s
+ ✔ Network seance-06_default Removed                                                                                                                                                     0.1s
+
+▶️docker volume inspect seance-06_donnees
+[]
+Error response from daemon: get seance-06_donnees: no such volume
+```
+- **Expérience B : durée de la 2e construction sans modification** :  
+566.04 ms
+- **Expérience B : couches recalculées après modification d'une vue, puis de `composer.json`** :  
+13.35 s
+- **Expérience B : taille de l'image et couche la plus lourde** :
+```
+php:8.3-cli
+```
+et
+```
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends git unzip \
+    && rm -rf /var/lib/apt/lists/*
+```
 ---
 
 ## 5\. Journal IA
 
-Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
-
-### Échange n° 1
-
-- **Partie / niveau** :  
-- **Essai seul avant le prompt (durée, résultat)** :  
-- **Prompt envoyé** :  
-- **Réponse retenue (résumé)** :  
-- **Réponse rejetée ou modifiée, avec la raison** :  
-- **Vérification effectuée (documentation, test, relecture du code)** :  
-- **Apprentissage (une phrase, avec vos mots)** :
-
-### Échange n° 2
-
-- **Partie / niveau** :  
-- **Essai seul avant le prompt (durée, résultat)** :  
-- **Prompt envoyé** :  
-- **Réponse retenue (résumé)** :  
-- **Réponse rejetée ou modifiée, avec la raison** :  
-- **Vérification effectuée (documentation, test, relecture du code)** :  
-- **Apprentissage (une phrase, avec vos mots)** :
-
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+aucun usage
 
 ---
 

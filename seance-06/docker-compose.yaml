@@ -1,5 +1,5 @@
 services:
-  app:
+  web:
     build: .
     environment:
       - DB_FILE=/var/www/html/data/pret.sqlite

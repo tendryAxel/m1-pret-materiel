@@ -84,6 +84,8 @@ For more examples and ideas, visit:
 **Partie 3 : pourquoi la configuration vient-elle de l'environnement plutôt que du code ? Quelle différence entre `docker compose down` et `docker compose down -v` ?**
 
 > Réponse :
+> - Pour permettre de spécifier le fichier à partir du volume
+> - `-v` signifie qu'il supprimera les volumes associés
 
 **Partie 4 : où Docker stocke-t-il le volume sur votre machine (`docker volume inspect`) ? Quelles données de votre application méritent-elles un volume ?**
 
@@ -99,13 +101,13 @@ For more examples and ideas, visit:
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 | :---- | :---- | :---- |
-| `docker compose up --build` : application accessible sur `http://localhost:8080` |  |  |
-| Logs du premier démarrage : création de la base |  |  |
-| Logs d'un second démarrage : pas de recréation |  |  |
-| Prêt créé, puis `docker compose down` et `docker compose up` : prêt présent ? |  |  |
-| `docker compose down -v` puis `docker compose up` : état de la base |  |  |
-| Application lancée sans Docker (`php -S localhost:8000 -t public`) |  |  |
-| `php tests/modeles.php` sur la machine hôte |  |  |
+| `docker compose up --build` : application accessible sur `http://localhost:8080` | ✅ | ✅ |
+| Logs du premier démarrage : création de la base | ✅ | ✅ |
+| Logs d'un second démarrage : pas de recréation | ✅ | ✅ |
+| Prêt créé, puis `docker compose down` et `docker compose up` : prêt présent ? | ✅ | ✅ |
+| `docker compose down -v` puis `docker compose up` : état de la base | ✅ | ✅ |
+| Application lancée sans Docker (`php -S localhost:8000 -t public`) | ✅ | ✅ |
+| `php tests/modeles.php` sur la machine hôte | ✅ | ✅ |
 
 ---
 

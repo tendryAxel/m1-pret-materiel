@@ -23,6 +23,7 @@ const DATETIME_TO_DATE_FORMAT = "Y-m-d";
 function afficher(string $gabarit, array $donnees, string $titre)
 {
     $donnees["titre"] = $titre;
+    $donnees["uri"] = Flight::request()->url;
     Flight::render($gabarit, $donnees, "contenu");
     Flight::render(RACINE_APP . "/Views/layout.php", $donnees);
 }

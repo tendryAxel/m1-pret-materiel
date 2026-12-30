@@ -40,7 +40,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | 18:41 | 2 | Utiliser Flight::route | Les controlleurs ne fonctionnent pas |  |
 | 08:03 | 3 | Utiliser Flight pour le rendu, les erreurs et les redirection |  |  |
 | 08:29 | 4 | Remplir le tableau |  |  |
-|  | 5 |  |  |  |
+| 09:07 | 5 | Lire le code |  |  |
 |  | 6 |  |  |  |
 
 ### Questions posées par le TP
@@ -72,6 +72,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
 > Réponse :
+> Il n'y a pas beaucoup de différence avec le code de séance 4, mais lire le code me permet de comprendre le comportement du code, tel que la convertion de `Method /url` dans les Routes en methode et url séparé
 
 ---
 

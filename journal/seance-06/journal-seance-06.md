@@ -60,7 +60,7 @@ For more examples and ideas, visit:
 | :---- | :---- | :---- | :---- | :---- |
 | 14:33 | 1 | Lancer la commande |  |  |
 | 15:14 | 2 | Completer Dockerfile | Comprendre le fonctionnement de apache | Lire les documentations et exemples |
-|  | 3 |  |  |  |
+|  | 3 | Ecrire docker-compose.yaml |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |

@@ -19,8 +19,7 @@ class EquipementController
     public static function jsonList(){
         $recherche = trim((string) (Flight::request()->query->q ?? ''));
         $equipements = Equipement::tous(recherche: $recherche);
-        
-        return self::json($equipements);
+        Flight::jsonHalt($equipements, 200, true, 'utf-8', JSON_PRETTY_PRINT);        
     }
 
     public static function detail(string $id)

@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU005826 |
 | **Nom et prénom** | RAKOTONIRINA Tendriniaina Axel |
 | **Date** | 30/12/2026 |
-| **Durée réelle** |  |
+| **Durée réelle** | 2h |
 | **Dépôt public** | https://github.com/tendryAxel/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-06/journal-seance-06.md` |
 | **Dernier commit** |  |
@@ -213,31 +213,34 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 9\. Bilan
 
-- **Une notion maintenant claire** :  
-- **Une notion encore floue** :  
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  
-- **Part du travail assistée par l'IA** (estimation en %) :  
-- **Trois différences imaginées entre SQLite et un serveur de base de données (pour la séance 7\)** : 1\. 2\. 3\.  
+- **Une notion maintenant claire** : les couches docker
+- **Une notion encore floue** : apache
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : les configurations d'apache2
+- **Part du travail assistée par l'IA** (estimation en %) : 0%
+- **Trois différences imaginées entre SQLite et un serveur de base de données (pour la séance 7\)** :
+> - SQLite est juste un fichier
+> - SQLite n'a pas de processus, donc les utilisateurs doivent utiliser une librairie pour y accéder
+> - SQLite est conçue pour opérer en local 
 - **Question à poser en début de séance 7** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 | :---- | :---- | :---- | :---- | :---- |
-| Lancer et arrêter un conteneur | ☐ | ☐ | ☐ | ☐ |
-| Lire un `Dockerfile` | ☐ | ☐ | ☐ | ☐ |
-| Écrire un fichier Docker Compose | ☐ | ☐ | ☐ | ☐ |
-| Utiliser un volume pour conserver des données | ☐ | ☐ | ☐ | ☐ |
-| Configurer une application par variables d'environnement | ☐ | ☐ | ☐ | ☐ |
+| Lancer et arrêter un conteneur | ☐ | ☐ | ☐ | ✅ |
+| Lire un `Dockerfile` | ☐ | ☐ | ☐ | ✅ |
+| Écrire un fichier Docker Compose | ☐ | ☐ | ☐ | ✅ |
+| Utiliser un volume pour conserver des données | ☐ | ☐ | ☐ | ✅ |
+| Configurer une application par variables d'environnement | ☐ | ☐ | ☐ | ✅ |
 
 ---
 
 ## 10\. Liste de contrôle avant rendu
 
-- [ ] `docker compose up --build` démarre l'application sur `http://localhost:8080`  
-- [ ] Données conservées après `docker compose down`, supprimées par `docker compose down -v`  
-- [ ] Numéro ETU renseigné en tête de journal  
-- [ ] Journal placé dans `journal/seance-06/` du dépôt public  
-- [ ] Captures dans `journal/seance-06/captures/`  
-- [ ] Sources placées dans `seance-06/`, commits poussés  
+- [x] `docker compose up --build` démarre l'application sur `http://localhost:8080`  
+- [x] Données conservées après `docker compose down`, supprimées par `docker compose down -v`  
+- [x] Numéro ETU renseigné en tête de journal  
+- [x] Journal placé dans `journal/seance-06/` du dépôt public  
+- [x] Captures dans `journal/seance-06/captures/`  
+- [x] Sources placées dans `seance-06/`, commits poussés  
 - [ ] Tag `seance-06` créé et poussé

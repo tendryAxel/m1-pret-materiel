@@ -19,7 +19,7 @@ class EquipementController
     public static function jsonList(){
         $recherche = trim((string) (Flight::request()->query->q ?? ''));
         $equipements = Equipement::tous(recherche: $recherche);
-        Flight::jsonHalt($equipements, 200, true, 'utf-8', JSON_PRETTY_PRINT);        
+        Flight::jsonHalt($equipements, 200, true, 'utf-8', JSON_PRETTY_PRINT);
     }
 
     public static function detail(string $id)
@@ -28,7 +28,7 @@ class EquipementController
         $equipement = Equipement::trouver($id);
 
         if ($equipement === false) {
-            erreur(404, " Equipement avec id ". $id ." Notfound");
+            erreur(404, "Equipement avec id ". $id ." Notfound");
         }
 
         $reference = $equipement['reference'];
@@ -48,5 +48,17 @@ class EquipementController
             ],
             "Details de matériel"
         );
+    }
+
+    public static function jsonDetail(string $id)
+    {
+        $id = (int) $id;
+        $equipement = Equipement::trouver($id);
+
+        if ($equipement === false) {
+            Flight::jsonHalt("Equipement avec id ". $id ." Notfound", 404);
+        }
+
+        Flight::jsonHalt($equipement, 200, true, 'utf-8', JSON_PRETTY_PRINT);
     }
 }

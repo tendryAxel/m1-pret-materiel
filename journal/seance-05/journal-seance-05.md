@@ -41,7 +41,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | 08:03 | 3 | Utiliser Flight pour le rendu, les erreurs et les redirection |  |  |
 | 08:29 | 4 | Remplir le tableau |  |  |
 | 09:07 | 5 | Lire le code |  |  |
-|  | 6 |  |  |  |
+| 09:30 | 6 | Ajouter /api |  |  |
 
 ### Questions posées par le TP
 
@@ -120,9 +120,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7\. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :  
-- **Démarche suivie** :  
-- **Résultat** (captures dans `journal/seance-05/captures/`) :  
+- **Défi choisi** (A, B, C ou D) : A
+- **Démarche suivie** : Ajouter le route et le controlleur
+- **Résultat** (captures dans `journal/seance-05/captures/`) :
+![alt text](captures/image.png)  
 - **Limites constatées** :
 
 ---

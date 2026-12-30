@@ -8,7 +8,7 @@
 | **Durée réelle** | 2h |
 | **Dépôt public** | https://github.com/tendryAxel/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-06/journal-seance-06.md` |
-| **Dernier commit** |  |
+| **Dernier commit** | b9a6be1106368551e13aad1e1e6e9a395c795ceb |
 | **Système et version de Docker** | Linux, Docker 29.9.3 |
 
 ---
@@ -243,4 +243,4 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 - [x] Journal placé dans `journal/seance-06/` du dépôt public  
 - [x] Captures dans `journal/seance-06/captures/`  
 - [x] Sources placées dans `seance-06/`, commits poussés  
-- [ ] Tag `seance-06` créé et poussé
+- [x] Tag `seance-06` créé et poussé
